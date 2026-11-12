@@ -1,0 +1,8 @@
+# Direkt genutzte Pakete. Die genauen Versionen stehen nach der Installation
+# in requirements.txt (erzeugt mit: pip freeze > requirements.txt).
+neo4j-graphrag[openai]==1.22.0
+neo4j
+openai
+pypdf
+python-dotenv
+google-genai   # Bewerter-Modell (Gemini)

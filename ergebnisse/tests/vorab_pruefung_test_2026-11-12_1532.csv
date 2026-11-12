@@ -1,0 +1,14 @@
+﻿zeitpunkt;frage_id;typ;frage;musterloesung;antwort_ohne_kontext;bekannt
+2026-11-12T15:33:03;T1;Fakt;How many shares of PayPal did Geode Capital Management hold as of September 30, 2023?;21,168,228 shares (value USD 1,230,000,000).;I do not know.;
+2026-11-12T15:33:07;T2;Aggregation;What is the total value in US dollars of all asset manager holdings in NVIDIA as of September 30, 2023?;USD 266,330,000,000 (sum of the 14 holdings in NVIDIA).;I do not know.;
+2026-11-12T15:33:08;T3;Aggregation;Which asset manager has the highest total value of holdings across all companies in the dataset?;BlackRock Inc. with USD 508,000,000,000 across all six companies.;I do not know.;
+2026-11-12T15:33:17;T4;Multi-Hop;Which asset managers hold shares in both Apple and PG&E?;14 asset managers: ALLIANCEBERNSTEIN L.P., AMERIPRISE FINANCIAL INC, AMUNDI, BANK OF AMERICA CORP /DE/, Bank of New York Mellon Corp, BlackRock Inc., Capital World Investors, FMR LLC, GEODE CAPITAL MANAGEMENT, LLC, MORGAN STANLEY, NORTHERN TRUST CORP, STATE STREET CORP, WELLINGTON MANAGEMENT GROUP LLP, WELLS FARGO & COMPANY/MN.;"Asset managers that hold shares in both **Apple (NASDAQ: AAPL)** and **PG&E Corporation (NYSE: PCG)** include:
+
+- **The Vanguard Group**
+- **BlackRock**
+- **State Street Global Advisors**
+- **Geode Capital Management**
+- **Fidelity Investments (FMR LLC)**
+
+These holdings are generally held through funds and client portfolios. This is not an exhaustive list; holdings change, and I haven’t verified the latest filings.";
+2026-11-12T15:33:23;T5;Text;Which wildfires does PG&E mention by name in its annual report?;"Kincade fire (2019), Zogg fire (2020), Dixie fire (2021), Mosquito fire (2022), Camp fire (2018); in addition the 2017 Northern California wildfires as a group.";I do not know.;

@@ -1,0 +1,42 @@
+Pruefung des Wissensgraphen vom 12.11.2026
+Pakete: neo4j-graphrag 1.22.0, neo4j 6.4.1, openai 3.42.0, pypdf 6.21.4
+Neo4j-Version: 2026.10.1
+
+Umfang: {'fonds': 15, 'unternehmen': 6, 'beteiligungen': 85, 'abschnitte': 1220}
+Stichtag: 85 von 85 Beteiligungen als Datum, Werte: ['2023-09-30']
+
+Abschnitte je Unternehmen und Kapitel:
+  AAPL  Item 1 Business                                                          15  (max. 1497 Zeichen)
+  AAPL  Item 1A Risk Factors                                                     72  (max. 1494 Zeichen)
+  AAPL  Item 7 Management's Discussion and Analysis                              18  (max. 1498 Zeichen)
+  AAPL  Item 7A Quantitative and Qualitative Disclosures About Market Risk        3  (max. 1447 Zeichen)
+  AMZN  Item 1 Business                                                          12  (max. 1498 Zeichen)
+  AMZN  Item 1A Risk Factors                                                     62  (max. 1500 Zeichen)
+  AMZN  Item 7 Management's Discussion and Analysis                              56  (max. 1500 Zeichen)
+  AMZN  Item 7A Quantitative and Qualitative Disclosures About Market Risk        6  (max. 1496 Zeichen)
+  MSFT  Item 1 Business                                                          72  (max. 1500 Zeichen)
+  MSFT  Item 1A Risk Factors                                                     69  (max. 1497 Zeichen)
+  MSFT  Item 7 Management's Discussion and Analysis                               2  (max. 1286 Zeichen)
+  MSFT  Item 7A Quantitative and Qualitative Disclosures About Market Risk        2  (max. 1243 Zeichen)
+  NVDA  Item 1 Business                                                          53  (max. 1500 Zeichen)
+  NVDA  Item 1A Risk Factors                                                     95  (max. 1500 Zeichen)
+  NVDA  Item 7 Management's Discussion and Analysis                              38  (max. 1500 Zeichen)
+  NVDA  Item 7A Quantitative and Qualitative Disclosures About Market Risk        4  (max. 1475 Zeichen)
+  PCG   Item 1 Business                                                         111  (max. 1499 Zeichen)
+  PCG   Item 1A Risk Factors                                                    108  (max. 1500 Zeichen)
+  PCG   Item 7 Management's Discussion and Analysis                             172  (max. 1500 Zeichen)
+  PCG   Item 7A Quantitative and Qualitative Disclosures About Market Risk        1  (max. 313 Zeichen)
+  PYPL  Item 1 Business                                                          52  (max. 1500 Zeichen)
+  PYPL  Item 1A Risk Factors                                                     93  (max. 1500 Zeichen)
+  PYPL  Item 7 Management's Discussion and Analysis                              92  (max. 1497 Zeichen)
+  PYPL  Item 7A Quantitative and Qualitative Disclosures About Market Risk       12  (max. 1459 Zeichen)
+
+Abschnitte ohne Embedding: 0, ohne Unternehmen: 0
+Vektorindex 'chunk_embeddings': ONLINE
+
+Stichprobe Vektorsuche: 'What risks does PG&E describe related to wildfires?'
+  PCG   Item 1A Risk Factors                          Score 0.898
+  PCG   Item 1A Risk Factors                          Score 0.881
+  PCG   Item 7 Management's Discussion and Analysis   Score 0.877
+
+ERGEBNIS: alles in Ordnung

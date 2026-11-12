@@ -1,0 +1,13 @@
+# Zugangsdaten - niemals ins Repository
+.env
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
+
+# Lokaler Arbeitsordner (Kopien, Zwischenstände), nicht im Repository
+.tmp_claude/
