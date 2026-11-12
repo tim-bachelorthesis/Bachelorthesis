@@ -6,3 +6,5 @@ openai
 pypdf
 python-dotenv
 google-genai   # Bewerter-Modell (Gemini)
+pandas         # Auswertung
+openpyxl       # Excel-Dateien schreiben

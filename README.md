@@ -12,10 +12,10 @@ Beide Ansätze beantworten dieselben Fragen auf demselben Wissensgraphen in Neo4
 | `skripte/einstellungen.py` | alle Einstellungen an einer Stelle (Modelle, Parameter, Anweisungen, Abfragen) |
 | `skripte/00_…` bis `03_…` | Aufbau des Wissensgraphen in fester Reihenfolge |
 | `skripte/04_…` und `05_…` | Tests: Sprachmodell erreichbar, Abfrage für GraphRAG |
-| `skripte/06_…` bis `08_…` | Vorab-Prüfung der Fragen, Experiment, Bewertung |
+| `skripte/06_…` bis `09_…` | Vorab-Prüfung der Fragen, Experiment, Bewertung, Auswertung (Excel) |
 | `skripte/experiment_hilfen.py` | gemeinsame Funktionen für die Skripte 05 bis 08 |
 | `daten/fragenkatalog.csv` | Fragen mit Musterlösungen (`fragenkatalog_test.csv`: Testfragen) |
-| `ergebnisse/` | Prüfprotokolle, Antworten und Bewertungen (CSV) mit den Einstellungen jedes Laufs (JSON) |
+| `ergebnisse/` | Prüfprotokolle, Antworten und Bewertungen (CSV) mit den Einstellungen jedes Laufs (JSON), Auswertungen (Excel) |
 
 ## Wissensgraph
 
@@ -46,6 +46,7 @@ Experiment (Schlüssel für OpenAI und Google in der `.env`):
 python skripte/06_vorab_pruefung.py          # Fragen ohne Kontext stellen (Vorwissen prüfen)
 python skripte/07_experiment.py              # GraphRAG, Text-to-Cypher und Lauf ohne Kontext
 python skripte/08_bewertung.py ergebnisse/experiment_lauf1.csv   # Bewertung durch das Bewerter-Modell
+python skripte/09_auswertung.py ergebnisse/experiment_lauf1.csv  # Auswertung als Excel-Datei
 ```
 
 Mit `--test` laufen die Skripte 06 und 07 mit den Testfragen. Ein abgebrochener Lauf wird beim erneuten Aufruf fortgesetzt.
