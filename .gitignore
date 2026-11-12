@@ -9,5 +9,8 @@ __pycache__/
 # macOS
 .DS_Store
 
+# Sperrdateien von Excel und Word, solange eine Datei geöffnet ist
+~$*
+
 # Lokaler Arbeitsordner (Kopien, Zwischenstände), nicht im Repository
 .tmp_claude/
