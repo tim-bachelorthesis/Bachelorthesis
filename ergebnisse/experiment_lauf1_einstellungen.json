@@ -1,7 +1,7 @@
 {
-  "erstellt_am": "2026-11-12T15:33:24",
+  "erstellt_am": "2026-11-21T18:04:02",
   "skript": "07_experiment.py",
-  "fragenkatalog": "fragenkatalog_test.csv",
+  "fragenkatalog": "fragenkatalog.csv",
   "antwortmodell": "gpt-6.1-sol",
   "modell_parameter": {
     "reasoning_effort": "medium"

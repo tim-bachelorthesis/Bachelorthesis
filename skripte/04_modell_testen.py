@@ -1,6 +1,7 @@
 """
-Prüft, ob das Sprachmodell über neo4j-graphrag erreichbar ist und die Parameter aus
-einstellungen.py annimmt. Zeigt die Antwort und die verbrauchten Tokens.
+Prüft, ob das Sprachmodell über die Python-Bibliothek neo4j-graphrag (Klasse OpenAILLM)
+erreichbar ist und die Parameter aus einstellungen.py annimmt. Die Datenbank wird dafür
+nicht gebraucht. Zeigt die Antwort und die verbrauchten Tokens.
 Kosten: ein kurzer Aufruf.
 
 Aufruf im Projektordner:  python skripte/04_modell_testen.py
@@ -22,5 +23,6 @@ try:
     antwort = llm.invoke("What is 17 * 23? Reply with the number only.")
 except Exception as fehler:
     raise SystemExit(f"Aufruf abgelehnt:\n  {type(fehler).__name__}: {fehler}")
-print(f"Antwort: {antwort.content!r}")
+# repr() zeigt den Text mit Anführungszeichen, so sind auch Leerzeichen am Rand sichtbar
+print(f"Antwort: {repr(antwort.content)}")
 print(f"Tokens:  {antwort.usage}")

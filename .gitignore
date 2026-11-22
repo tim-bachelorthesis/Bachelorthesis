@@ -14,3 +14,10 @@ __pycache__/
 
 # Lokaler Arbeitsordner (Kopien, Zwischenstände), nicht im Repository
 .tmp_claude/
+
+# Ausgabeordner der Claude-App, nicht im Repository
+Claude outputs/
+
+# Testläufe vor dem Experiment, nicht im Repository
+ergebnisse/tests/
+vortests_nicht_git/

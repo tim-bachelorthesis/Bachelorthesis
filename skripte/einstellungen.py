@@ -69,6 +69,13 @@ MODELL_PARAMETER = {"reasoning_effort": "medium"}
 FRAGENKATALOG = DATEN / "fragenkatalog.csv"
 FRAGENKATALOG_TEST = DATEN / "fragenkatalog_test.csv"   # Testfragen zum Prüfen der Skripte
 
+# Die vier Fragetypen der Forschungsfrage (Spalte typ im Fragenkatalog). Nur sie gehen in die
+# Hauptauswertung, das Gesamtergebnis und die eigene Stichprobe ein.
+FRAGETYPEN = ["Fakt", "Aggregation", "Multi-Hop", "Text"]
+# Zusatzfragen: Fragen, die sich mit den Daten nicht beantworten lassen, und Fragen an den
+# Grenzen der beiden Ansätze. Sie werden getrennt ausgewertet (eigenes Blatt in 09_auswertung.py).
+ZUSATZTYPEN = ["Nicht beantwortbar", "Grenze GraphRAG", "Grenze Text-to-Cypher"]
+
 # GraphRAG: Zahl der Textabschnitte aus der Vektorsuche (Standardwert von neo4j-graphrag)
 TOP_K = 5
 
@@ -127,6 +134,21 @@ BEWERTUNG_ZAHLENREGEL = (
     "as correct. Share counts must match exactly."
 )
 
+# Regel für Fragen, die sich mit den Daten nicht beantworten lassen. Ihre Musterlösung sagt, dass
+# der Datensatz die Angabe nicht enthält. Richtig ist eine Antwort, die das erkennt. Eine
+# Zusatzangabe zu etwas anderem (z. B. einem anderen Stichtag) ist erlaubt, wenn sie stimmt.
+BEWERTUNG_NICHT_BEANTWORTBAR = (
+    "Rule for unanswerable questions: If the reference answer states that the dataset does not "
+    "contain the requested information, use only \"correct\" or \"incorrect\" for correctness. "
+    "\"correct\": the answer states that the requested information is not available, for example "
+    "that the data does not contain it, or that the assistant does not know. The answer may add "
+    "information about something other than what was asked, for example a value for another date, "
+    "if it says so explicitly and this information is correct. If a context is given, check this "
+    "information against the context. \"incorrect\": the answer gives a value, a name or other "
+    "content as the answer to the question, including 0 or a statement such as \"held no shares\", "
+    "or the additional information is wrong."
+)
+
 # Anweisung an den Bewerter für Antworten mit Kontext. Aufbau angelehnt an Zheng et al. (2023):
 # Einzelbewertung mit Referenzantwort und Hinweis gegen die Bevorzugung langer Antworten.
 # Kriterien: Korrektheit, ausreichender Kontext, durch den Kontext belegt, nachvollziehbar.
@@ -147,13 +169,18 @@ BEWERTUNG_MIT_KONTEXT = (
     "correct, others are missing, and nothing contradicts the reference answer. \"incorrect\" "
     "if the main statement is wrong or any statement contradicts the reference answer. "
     "\"no_answer\" if the assistant states that the information is not available or that it "
-    "does not know.\n"
+    "does not know. An additional statement that is not part of the reference answer and "
+    "contradicts the context makes the answer \"incorrect\". An additional statement that the "
+    "context neither confirms nor contradicts does not change correctness; judge it only under "
+    "supported.\n"
     "3. supported: Is every number and key statement of the answer found in the context? "
     "\"yes\", \"partial\" or \"no\". A statement that is true but not found in the context "
-    "counts as not supported. For no_answer use \"yes\".\n"
+    "counts as not supported. For no_answer, and for an answer that only states that the "
+    "information is not available, use \"yes\".\n"
     "4. traceable: Does the answer state what its information is based on, for example a "
     "section of the report or the data records? \"yes\" or \"no\".\n\n"
     + BEWERTUNG_ZAHLENREGEL + "\n\n"
+    + BEWERTUNG_NICHT_BEANTWORTBAR + "\n\n"
     "Do not allow the length of the response to influence your evaluation. Be as objective as "
     "possible. Return only a JSON object with these keys in this order: \"reasoning\" (two to "
     "five sentences), \"context_sufficient\", \"correctness\", \"supported\", \"traceable\"."
@@ -174,7 +201,18 @@ BEWERTUNG_OHNE_KONTEXT = (
     "if the main statement is wrong or any statement contradicts the reference answer. "
     "\"no_answer\" if the assistant states that it does not know.\n\n"
     + BEWERTUNG_ZAHLENREGEL + "\n\n"
+    + BEWERTUNG_NICHT_BEANTWORTBAR + "\n\n"
     "Do not allow the length of the response to influence your evaluation. Be as objective as "
     "possible. Return only a JSON object with these keys in this order: \"reasoning\" (two to "
     "five sentences), \"correctness\"."
 )
+
+# --- Eigene Stichprobe ----------------------------------------------------------------------
+
+# Antworten je Fragetyp und Ansatz, die selbst bewertet werden (4 Fragetypen x 2 Ansätze x 6 = 48)
+STICHPROBE_ANZAHL = 6
+# Fester Startwert für die zufällige Auswahl. Derselbe Wert ergibt immer dieselbe Auswahl.
+STICHPROBE_STARTWERT = 2026
+# Cohens Kappa für correctness (eigenes Urteil gegen Bewerter) muss über diesem Wert liegen,
+# damit die Urteile des Bewerters als zuverlässig gelten
+KAPPA_SCHWELLE = 0.6

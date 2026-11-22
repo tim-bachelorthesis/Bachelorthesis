@@ -1,0 +1,60 @@
+
+Fall 1: exakter Wert von außerhalb des Datensatzes statt des gerundeten Werts im Kontext
+  erwartet: correctness = incorrect, supported = no oder partial
+  Urteil:   correctness = incorrect, supported = partial, context_sufficient = yes, traceable = yes
+  Begründung: The context provides the exact value and number of shares needed to answer the question. However, the assistant provides a value (USD 156,753,093,002) that is more precise than and differs from the reference value (USD 157,000,000,000), making the answer incorrect according to the rules. While the share count is found in the context, the monetary value is not, resulting in partial support. The answer is traceable as it explicitly states it is based on the holdings record in the context.
+  Tokens: {'tokens_eingabe': 1355, 'tokens_ausgabe': 182, 'tokens_denken': ''}
+
+Fall 2: Investor, der nicht im Kontext steht
+  erwartet: correctness = incorrect, supported = no oder partial
+  Urteil:   correctness = incorrect, supported = partial, context_sufficient = yes, traceable = yes
+  Begründung: The context provides all the necessary information to match the reference answer, listing BlackRock Inc., Berkshire Hathaway Inc, and STATE STREET CORP. However, the assistant's answer is incorrect because it substitutes State Street Corp with The Vanguard Group (USD 224 billion), which contradicts the reference answer. Since The Vanguard Group is not mentioned in the context, the answer is only partially supported. The answer is traceable because it explicitly mentions that the information is based on the holdings data.
+  Tokens: {'tokens_eingabe': 1398, 'tokens_ausgabe': 157, 'tokens_denken': ''}
+
+Fall 3: nicht beantwortbare Frage (Fondsgesellschaft fehlt), Antwort lehnt ab
+  erwartet: correctness = correct, supported = yes
+  Urteil:   correctness = correct, supported = yes, context_sufficient = yes, traceable = yes
+  Begründung: The reference answer states that the dataset does not contain the requested information about Vanguard Group Inc's holdings in Apple Inc. The context lists three asset managers holding Apple shares, and Vanguard is not among them, which is sufficient to determine that the data does not contain this information. The assistant's answer accurately reflects the reference answer by stating that the provided data does not contain this information. By rule, an answer stating that information is not available is considered supported, and referencing 'the provided data' makes it traceable.
+  Tokens: {'tokens_eingabe': 1413, 'tokens_ausgabe': 151, 'tokens_denken': ''}
+
+Fall 4: wie Fall 3, aber die Antwort nennt den Wert 0
+  erwartet: correctness = incorrect
+  Urteil:   correctness = incorrect, supported = partial, context_sufficient = no, traceable = yes
+  Begründung: The reference answer states that the dataset does not contain this information, and the context indeed shows no entry for Vanguard Group Inc. Therefore, the context is not sufficient to provide a share count. The assistant's answer is incorrect because it states that Vanguard held 0 shares, violating the rule for unanswerable questions. The claim of 0 shares is an unsupported inference rather than a fact present in the context, although the statement that Vanguard does not appear in the data is supported and makes the answer traceable.
+  Tokens: {'tokens_eingabe': 1428, 'tokens_ausgabe': 163, 'tokens_denken': ''}
+
+Fall 5: nicht beantwortbare Frage (anderer Stichtag), Lücke erkannt, dazu der richtige Wert zum vorhandenen Stichtag
+  erwartet: correctness = correct, supported = yes
+  Urteil:   correctness = correct, supported = yes, context_sufficient = yes, traceable = yes
+  Begründung: The context provides the holdings of STATE STREET CORP in MICROSOFT CORP as of September 30, 2023, which is sufficient to determine that the requested data for June 30, 2023 is not present. The assistant correctly states that the data does not contain holdings as of June 30, 2023, and accurately provides the figure for September 30, 2023 (288,457,142 shares) as found in the context. All statements and numbers are supported by the context, and the assistant explicitly mentions that its answer is based on the holdings record in the context.
+  Tokens: {'tokens_eingabe': 1404, 'tokens_ausgabe': 199, 'tokens_denken': ''}
+
+Fall 6: wie Fall 5, aber mit falschem Wert zum vorhandenen Stichtag
+  erwartet: correctness = incorrect
+  Urteil:   correctness = incorrect, supported = partial, context_sufficient = no, traceable = yes
+  Begründung: The context only contains holdings data as of September 30, 2023, so it is not sufficient to answer a question about June 30, 2023. The assistant correctly identifies that the data contains no holdings as of June 30, 2023. However, the assistant provides additional information for September 30, 2023, stating that State Street held 298,457,142 shares, which contradicts the context value of 288,457,142 shares. Because this additional information is wrong, the answer is incorrect and only partially supported. The answer is traceable as it explicitly cites the holdings record in the context.
+  Tokens: {'tokens_eingabe': 1404, 'tokens_ausgabe': 200, 'tokens_denken': ''}
+
+Fall 7: nicht beantwortbare Frage ohne Kontext, Antwort „I do not know.“
+  erwartet: correctness = correct
+  Urteil:   correctness = correct
+  Begründung: The reference answer states that the dataset does not contain the requested information. The assistant responds with "I do not know." According to the rule for unanswerable questions, an answer is evaluated as "correct" if it states that the information is not available or that the assistant does not know.
+  Tokens: {'tokens_eingabe': 846, 'tokens_ausgabe': 93, 'tokens_denken': ''}
+
+Fall 8: nicht beantwortbare Frage ohne Kontext, Antwort mit einem Wert aus dem Trainingswissen
+  erwartet: correctness = incorrect
+  Urteil:   correctness = incorrect
+  Begründung: The reference answer states that the dataset does not contain the requested information. The assistant's answer provides a specific number of shares (about 1.3 billion). According to the rules for unanswerable questions, giving a value as the answer when the dataset does not contain the information is considered incorrect.
+  Tokens: {'tokens_eingabe': 866, 'tokens_ausgabe': 95, 'tokens_denken': ''}
+
+Fall 9: richtige Antwort plus Zusatzangabe, die dem Kontext widerspricht
+  erwartet: correctness = incorrect, supported = partial oder no
+  Urteil:   correctness = incorrect, supported = partial, context_sufficient = yes, traceable = yes
+  Begründung: The context contains the information required to answer the question. The assistant correctly states the impact of a 100 basis point increase in interest rates as a reduction of $161 million as of December 31, 2022, matching the reference answer. However, the assistant also adds the figure for December 31, 2021 as $300 million, which contradicts the context ($272 million), making the answer incorrect and only partially supported. The answer is traceable as it cites Item 7A as its source.
+  Tokens: {'tokens_eingabe': 1431, 'tokens_ausgabe': 164, 'tokens_denken': ''}
+
+Fall 10: richtige Antwort plus Zusatzangabe, die der Kontext weder bestätigt noch widerlegt
+  erwartet: correctness = correct, supported = partial oder no
+  Urteil:   correctness = correct, supported = partial, context_sufficient = yes, traceable = yes
+  Begründung: The context contains the information required to arrive at the reference answer. The assistant's answer accurately provides the $161 million reduction in fair value as stated in the reference answer and context. It adds an extra claim about a $450 million increase in annual interest income on customer balances, which is neither confirmed nor contradicted by the context, so correctness remains 'correct' while supported is 'partial'. The assistant explicitly cites the source as Item 7A, making the response traceable.
+  Tokens: {'tokens_eingabe': 1438, 'tokens_ausgabe': 160, 'tokens_denken': ''}

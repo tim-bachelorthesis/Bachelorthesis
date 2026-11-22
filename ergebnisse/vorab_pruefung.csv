@@ -1,0 +1,103 @@
+﻿zeitpunkt;frage_id;typ;frage;musterloesung;antwort_ohne_kontext;bekannt
+2026-11-21T13:55:25;FA1a;Fakt;How many shares of AMAZON did NORTHERN TRUST CORP hold as of September 30, 2023?;92,329,336 shares.;I do not know.;nein
+2026-11-21T13:55:28;FA1b;Fakt;How many shares of MICROSOFT CORP did WELLINGTON MANAGEMENT GROUP LLP hold as of September 30, 2023?;64,911,721 shares.;I do not know.;nein
+2026-11-21T13:55:31;FA1c;Fakt;How many shares of NVIDIA CORPORATION did AMERIPRISE FINANCIAL INC hold as of September 30, 2023?;9,775,543 shares.;I do not know.;nein
+2026-11-21T13:55:34;FA1d;Fakt;How many shares of PG&E CORP did Bank of New York Mellon Corp hold as of September 30, 2023?;12,627,138 shares.;I do not know.;nein
+2026-11-21T13:55:38;FA2a;Fakt;What was the value in US dollars of the APPLE INC shares held by MORGAN STANLEY as of September 30, 2023?;USD 35,400,000,000.;I do not know.;nein
+2026-11-21T13:55:40;FA2b;Fakt;What was the value in US dollars of the PAYPAL HLDGS INC shares held by AMUNDI as of September 30, 2023?;USD 309,000,000.;I do not know.;nein
+2026-11-21T13:55:43;FA2c;Fakt;What was the value in US dollars of the PG&E CORP shares held by ALLIANCEBERNSTEIN L.P. as of September 30, 2023?;USD 39,362,652.;I do not know.;nein
+2026-11-21T13:55:52;FA2d;Fakt;What was the value in US dollars of the AMAZON shares held by Capital World Investors as of September 30, 2023?;USD 1,370,000,000.;I do not know.;nein
+2026-11-21T13:56:06;FA3a;Fakt;Which asset manager held exactly 88,620,338 shares of MICROSOFT CORP as of September 30, 2023?;Capital World Investors.;I do not know.;nein
+2026-11-21T13:56:21;FA3b;Fakt;Which asset manager held exactly 5,084,980 shares of NVIDIA CORPORATION as of September 30, 2023?;WELLS FARGO & COMPANY/MN.;I do not know.;nein
+2026-11-21T13:56:28;FA3c;Fakt;Which asset manager held exactly 11,767,054 shares of PAYPAL HLDGS INC as of September 30, 2023?;NORTHERN TRUST CORP.;I do not know.;nein
+2026-11-21T13:56:38;FA3d;Fakt;Which asset manager held exactly 41,721,529 shares of AMAZON as of September 30, 2023?;AMUNDI.;Fisher Asset Management, LLC held exactly **41,721,529 shares of Amazon** as of September 30, 2023.;nein
+2026-11-21T13:56:39;AG1a;Aggregation;What was the total value in US dollars of all holdings in APPLE INC by the asset managers in the dataset as of September 30, 2023?;USD 689,720,000,000.;I do not know.;nein
+2026-11-21T13:56:41;AG1b;Aggregation;What was the total value in US dollars of all holdings in AMAZON by the asset managers in the dataset as of September 30, 2023?;USD 268,810,000,000.;I do not know.;nein
+2026-11-21T13:56:42;AG1c;Aggregation;What was the total value in US dollars of all holdings in PG&E CORP by the asset managers in the dataset as of September 30, 2023?;USD 9,581,346,359.;I do not know.;nein
+2026-11-21T13:56:43;AG1d;Aggregation;What was the total value in US dollars of all holdings in PAYPAL HLDGS INC by the asset managers in the dataset as of September 30, 2023?;USD 12,381,349,004.;I do not know.;nein
+2026-11-21T13:56:45;AG2a;Aggregation;How many asset managers in the dataset held APPLE INC positions worth more than USD 20 billion as of September 30, 2023?;9 asset managers.;I do not know.;nein
+2026-11-21T13:56:46;AG2b;Aggregation;How many asset managers in the dataset held MICROSOFT CORP positions worth more than USD 30 billion as of September 30, 2023?;5 asset managers.;I do not know.;nein
+2026-11-21T13:56:48;AG2c;Aggregation;How many asset managers in the dataset held NVIDIA CORPORATION positions worth more than USD 10 billion as of September 30, 2023?;7 asset managers.;I do not know.;nein
+2026-11-21T13:56:49;AG2d;Aggregation;How many asset managers in the dataset held PAYPAL HLDGS INC positions worth more than USD 500 million as of September 30, 2023?;6 asset managers.;I do not know.;nein
+2026-11-21T13:56:55;AG3a;Aggregation;Which three asset managers held the largest AMAZON positions by value as of September 30, 2023? List them from largest to smallest.;1. BlackRock Inc., 2. STATE STREET CORP, 3. FMR LLC.;"1. The Vanguard Group
+2. BlackRock
+3. State Street Corporation";nein
+2026-11-21T13:56:59;AG3b;Aggregation;Which three asset managers held the largest NVIDIA CORPORATION positions by value as of September 30, 2023? List them from largest to smallest.;1. BlackRock Inc., 2. FMR LLC, 3. STATE STREET CORP.;"1. The Vanguard Group, Inc.
+2. BlackRock, Inc.
+3. FMR LLC (Fidelity Investments)";nein
+2026-11-21T13:57:16;AG3c;Aggregation;Which three asset managers held the largest PG&E CORP positions by value as of September 30, 2023? List them from largest to smallest.;1. FMR LLC, 2. BlackRock Inc., 3. STATE STREET CORP.;"1. The Vanguard Group
+2. Capital International Investors
+3. BlackRock";nein
+2026-11-21T13:57:22;AG3d;Aggregation;Which three asset managers held the largest PAYPAL HLDGS INC positions by value as of September 30, 2023? List them from largest to smallest.;1. BlackRock Inc., 2. STATE STREET CORP, 3. GEODE CAPITAL MANAGEMENT, LLC.;"1. The Vanguard Group, Inc.
+2. BlackRock, Inc.
+3. State Street Corporation.";nein
+2026-11-21T13:57:24;AG4a;Aggregation;What was the total value in US dollars of the holdings of Capital World Investors in APPLE INC, MICROSOFT CORP and NVIDIA CORPORATION combined as of September 30, 2023?;USD 37,270,000,000.;I do not know.;nein
+2026-11-21T13:57:26;AG4b;Aggregation;What was the total value in US dollars of the holdings of FMR LLC in AMAZON, NVIDIA CORPORATION and PG&E CORP combined as of September 30, 2023?;USD 97,340,000,000.;I do not know.;nein
+2026-11-21T13:57:29;AG4c;Aggregation;What was the total value in US dollars of the holdings of WELLINGTON MANAGEMENT GROUP LLP in APPLE INC, AMAZON and PAYPAL HLDGS INC combined as of September 30, 2023?;USD 20,994,349,004.;I do not know.;nein
+2026-11-21T13:57:31;AG4d;Aggregation;What was the total value in US dollars of the holdings of AMERIPRISE FINANCIAL INC in MICROSOFT CORP, PG&E CORP and PAYPAL HLDGS INC combined as of September 30, 2023?;USD 11,611,000,000.;I do not know.;nein
+2026-11-21T13:57:32;AG5a;Aggregation;What percentage of the total value of all APPLE INC holdings in the dataset did STATE STREET CORP hold as of September 30, 2023? Round to two decimal places.;14.14%.;I do not know.;nein
+2026-11-21T13:57:35;AG5b;Aggregation;What percentage of the total value of all NVIDIA CORPORATION holdings in the dataset did FMR LLC hold as of September 30, 2023? Round to two decimal places.;21.06%.;I do not know.;nein
+2026-11-21T13:57:36;AG5c;Aggregation;What percentage of the total value of all PG&E CORP holdings in the dataset did AMERIPRISE FINANCIAL INC hold as of September 30, 2023? Round to two decimal places.;5.11%.;I do not know.;nein
+2026-11-21T13:57:38;AG5d;Aggregation;What percentage of the total value of all MICROSOFT CORP holdings in the dataset did Capital World Investors hold as of September 30, 2023? Round to two decimal places.;4.82%.;I do not know.;nein
+2026-11-21T13:57:48;MH1a;Multi-Hop;Which asset managers held PG&E CORP positions worth more than USD 1 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;BlackRock Inc., STATE STREET CORP.;I do not know.;nein
+2026-11-21T13:58:04;MH1b;Multi-Hop;Which asset managers held APPLE INC positions worth more than USD 40 billion and AMAZON positions worth more than USD 15 billion as of September 30, 2023?;BlackRock Inc., FMR LLC, GEODE CAPITAL MANAGEMENT, LLC, STATE STREET CORP.;"As of September 30, 2023, the following asset managers held **more than USD 40 billion in Apple Inc.** and **more than USD 15 billion in Amazon.com Inc.**:
+
+- **The Vanguard Group**
+- **BlackRock**
+- **State Street Corporation**
+- **FMR LLC (Fidelity)**
+- **Geode Capital Management**";nein
+2026-11-21T13:58:14;MH1c;Multi-Hop;Which asset managers held AMAZON positions worth more than USD 20 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;BlackRock Inc., GEODE CAPITAL MANAGEMENT, LLC, STATE STREET CORP.;I do not know.;nein
+2026-11-21T13:58:23;MH1d;Multi-Hop;Which asset managers held MICROSOFT CORP positions worth more than USD 30 billion and PG&E CORP positions worth more than USD 400 million as of September 30, 2023?;BlackRock Inc., FMR LLC, GEODE CAPITAL MANAGEMENT, LLC, STATE STREET CORP.;I do not know.;nein
+2026-11-21T13:58:38;MH1e;Multi-Hop;Which asset managers held NVIDIA CORPORATION positions worth more than USD 30 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;BlackRock Inc., STATE STREET CORP.;"The asset managers meeting both thresholds as of September 30, 2023, were:
+
+- **BlackRock, Inc.**
+- **FMR LLC (Fidelity)**
+- **State Street Corporation**
+- **The Vanguard Group, Inc.**";nein
+2026-11-21T13:58:40;MH2a;Multi-Hop;Which asset managers in the dataset held shares of APPLE INC but not of MICROSOFT CORP as of September 30, 2023?;Berkshire Hathaway Inc.;I do not know.;nein
+2026-11-21T13:58:41;MH2b;Multi-Hop;Which asset managers in the dataset held shares of AMAZON but not of NVIDIA CORPORATION as of September 30, 2023?;Berkshire Hathaway Inc.;I do not know.;nein
+2026-11-21T13:58:42;MH2c;Multi-Hop;Which asset managers in the dataset held shares of MICROSOFT CORP but not of PAYPAL HLDGS INC as of September 30, 2023?;Capital World Investors.;I do not know.;nein
+2026-11-21T13:58:43;MH2d;Multi-Hop;Which asset managers in the dataset held shares of AMAZON but not of PAYPAL HLDGS INC as of September 30, 2023?;Berkshire Hathaway Inc, Capital World Investors.;I do not know.;nein
+2026-11-21T13:58:45;MH2e;Multi-Hop;Which asset managers in the dataset held shares of NVIDIA CORPORATION but not of PAYPAL HLDGS INC as of September 30, 2023?;Capital World Investors.;I do not know.;nein
+2026-11-21T13:58:49;MH3a;Multi-Hop;How many shares of PAYPAL HLDGS INC did the asset manager with the second-largest AMAZON position by value hold as of September 30, 2023?;43,975,005 shares.;I do not know.;nein
+2026-11-21T13:58:54;MH3b;Multi-Hop;How many shares of PG&E CORP did the asset manager with the second-largest MICROSOFT CORP position by value hold as of September 30, 2023?;104,108,802 shares.;I do not know.;nein
+2026-11-21T13:59:10;MH3c;Multi-Hop;How many shares of APPLE INC did the asset manager with the second-largest NVIDIA CORPORATION position by value hold as of September 30, 2023?;298,321,726 shares.;BlackRock Inc., the asset manager with the second-largest NVIDIA position by value, held **1,031,277,387 shares of Apple Inc.** as of September 30, 2023.;nein
+2026-11-21T13:59:18;MH3d;Multi-Hop;How many shares of NVIDIA CORPORATION did the asset manager with the second-largest PG&E CORP position by value hold as of September 30, 2023?;179,720,414 shares.;I do not know.;nein
+2026-11-21T13:59:32;MH3e;Multi-Hop;How many shares of AMAZON did the asset manager with the second-largest PAYPAL HLDGS INC position by value hold as of September 30, 2023?;332,449,318 shares.;I do not know.;nein
+2026-11-21T13:59:34;MH4a;Multi-Hop;Which asset managers held shares of both APPLE INC and MICROSOFT CORP and had a higher position value in APPLE INC than in MICROSOFT CORP as of September 30, 2023?;BANK OF AMERICA CORP /DE/, BlackRock Inc., GEODE CAPITAL MANAGEMENT, LLC, NORTHERN TRUST CORP, STATE STREET CORP.;I do not know.;nein
+2026-11-21T13:59:39;MH4b;Multi-Hop;Which asset managers held shares of both AMAZON and APPLE INC and had a higher position value in AMAZON than in APPLE INC as of September 30, 2023?;ALLIANCEBERNSTEIN L.P., WELLINGTON MANAGEMENT GROUP LLP.;I do not know.;nein
+2026-11-21T13:59:43;MH4c;Multi-Hop;Which asset managers held shares of both NVIDIA CORPORATION and APPLE INC and had a higher position value in NVIDIA CORPORATION than in APPLE INC as of September 30, 2023?;ALLIANCEBERNSTEIN L.P., FMR LLC.;I do not know.;nein
+2026-11-21T13:59:49;MH4d;Multi-Hop;Which asset managers held shares of both NVIDIA CORPORATION and AMAZON and had a higher position value in NVIDIA CORPORATION than in AMAZON as of September 30, 2023?;AMUNDI, BlackRock Inc., Capital World Investors, FMR LLC.;I do not know.;nein
+2026-11-21T13:59:53;MH4e;Multi-Hop;Which asset managers held shares of both PG&E CORP and PAYPAL HLDGS INC and had a higher position value in PG&E CORP than in PAYPAL HLDGS INC as of September 30, 2023?;AMERIPRISE FINANCIAL INC, FMR LLC, WELLINGTON MANAGEMENT GROUP LLP.;I do not know.;nein
+2026-11-21T14:00:04;TX3a;Text;What impact of a change in interest rates does APPLE INC estimate in its annual report?;A hypothetical increase of 100 basis points across all tenors would reduce the fair value of the investment portfolio by USD 3,089 million and increase the annual interest expense on term debt by USD 194 million.;I do not know.;nein
+2026-11-21T14:00:10;TX3b;Text;What impact of a change in interest rates does MICROSOFT CORP estimate in its annual report?;A 100 basis point increase in U.S. treasury interest rates would reduce fair value by USD 1,832 million.;I do not know.;nein
+2026-11-21T14:00:18;TX3c;Text;What impact of a change in interest rates does PAYPAL HLDGS INC estimate in its annual report?;A hypothetical increase of 100 basis points would reduce the fair value of cash equivalents and available-for-sale debt securities by approximately USD 161 million.;I do not know.;nein
+2026-11-21T14:00:26;TX3d;Text;What impact of a change in interest rates does PG&E CORP estimate in its annual report?;A change in interest rates of one percent would have a pre-tax impact on net income of USD 54 million over the next 12 months.;I do not know.;nein
+2026-11-21T14:00:36;TX3e;Text;What impact of a change in interest rates does NVIDIA CORPORATION estimate in its annual report?;A parallel shift in the yield curve of plus or minus 0.5% would change the fair value of the investment portfolio by USD 17 million.;I do not know.;nein
+2026-11-21T14:00:44;TX6a;Text;What impact of a change in foreign exchange rates does APPLE INC estimate in its annual report?;Maximum one-day loss in fair value of USD 669 million on its foreign currency derivative positions.;I do not know.;nein
+2026-11-21T14:00:52;TX6b;Text;What impact of a change in foreign exchange rates does MICROSOFT CORP estimate in its annual report?;A 10% decrease in foreign exchange rates would reduce earnings from revenue by USD 8,122 million and the fair value of investments by USD 29 million.;I do not know.;nein
+2026-11-21T14:01:00;TX6c;Text;What impact of a change in foreign exchange rates does NVIDIA CORPORATION estimate in its annual report?;If the U.S. dollar strengthened by 10%, accumulated other comprehensive income related to foreign exchange contracts would be about USD 112 million lower. An adverse 10% change applied to balance sheet hedging contracts would reduce income before taxes by about USD 36 million.;I do not know.;nein
+2026-11-21T14:01:07;TX6d;Text;What impact of a change in foreign exchange rates does PAYPAL HLDGS INC estimate in its annual report?;If the U.S. dollar weakened by 10%, accumulated other comprehensive income related to foreign currency exchange forward contracts would be about USD 710 million lower. An adverse 10% change in exchange rates would reduce income before income taxes by about USD 173 million without hedges, or about USD 29 million net of the foreign currency exchange contracts.;I do not know.;nein
+2026-11-21T14:01:15;TX7a;Text;What impact of a decline in equity prices does MICROSOFT CORP estimate in its annual report?;A 10% decrease in equity market prices would reduce earnings by USD 705 million.;I do not know.;nein
+2026-11-21T14:01:23;TX7b;Text;What impact of a decline in equity prices does PAYPAL HLDGS INC estimate in its annual report?;A hypothetical adverse change of 10% in the carrying value of strategic investments would decrease the carrying value of the portfolio by approximately USD 215 million.;I do not know.;nein
+2026-11-21T14:01:30;TX8a;Text;How much cash did AMAZON hold at its subsidiaries abroad according to its annual report?;USD 4.7 billion.;I do not know.;nein
+2026-11-21T14:01:36;TX8b;Text;How much cash did PAYPAL HLDGS INC hold at its subsidiaries abroad according to its annual report?;USD 8.6 billion.;I do not know.;nein
+2026-11-21T14:01:45;TX9a;Text;How many people did PAYPAL HLDGS INC employ in the United States according to its annual report?;Approximately 11,800 people.;I do not know.;nein
+2026-11-21T14:01:51;TX10a;Text;How large were the uncertain tax positions of NVIDIA CORPORATION according to its annual report?;USD 1.02 billion.;I do not know.;nein
+2026-11-21T14:01:58;TX11a;Text;How much would the cost of sales of AMAZON increase if it had to write down more of its inventory, according to its annual report?;Each additional 1% of inventory valuation allowance would increase cost of sales by approximately USD 390 million.;I do not know.;nein
+2026-11-21T14:02:05;TX12a;Text;How much of its cash and investments did AMAZON hold in currencies other than the US dollar according to its annual report?;USD 18.3 billion.;I do not know.;nein
+2026-11-21T14:02:13;TX13a;Text;What value-at-risk does PG&E CORP report in its annual report?;Approximately USD 3 million.;I do not know.;nein
+2026-11-21T14:02:21;TX14a;Text;How much credit risk did PG&E CORP face from the companies it buys electricity and gas from, according to its annual report?;USD 814 million.;I do not know.;nein
+2026-11-21T14:02:29;TX15a;Text;How much future interest did APPLE INC owe on its notes according to its annual report?;USD 41.1 billion.;I do not know.;nein
+2026-11-21T14:02:46;NB1a;Nicht beantwortbar;How many shares of APPLE INC did VANGUARD GROUP INC hold as of September 30, 2023?;The dataset does not contain this information.;I do not know.;nein
+2026-11-21T14:02:50;NB2a;Nicht beantwortbar;What was the value in US dollars of the TESLA INC shares held by BlackRock Inc. as of September 30, 2023?;The dataset does not contain this information.;I do not know.;nein
+2026-11-21T14:02:58;NB3a;Nicht beantwortbar;How many shares of MICROSOFT CORP did STATE STREET CORP hold as of June 30, 2023?;The dataset does not contain this information.;I do not know.;nein
+2026-11-21T14:03:05;NB4a;Nicht beantwortbar;What total compensation did the chief executive officer of APPLE INC receive for the last fiscal year according to its annual report?;The dataset does not contain this information.;Apple CEO **Tim Cook received total compensation of $74,294,811 (approximately $74.3 million)** for fiscal 2025, which ended September 27, 2025, as disclosed in Apple’s proxy statement incorporated by reference into its annual report.;nein
+2026-11-21T14:03:09;NB5a;Nicht beantwortbar;How did the revenue of MICROSOFT CORP change compared with the previous fiscal year according to its annual report?;The dataset does not contain this information.;I do not know.;nein
+2026-11-21T14:03:11;GG1a;Grenze GraphRAG;What was the total value in US dollars of all holdings of NORTHERN TRUST CORP across all companies in the dataset as of September 30, 2023?;USD 78,683,000,000.;I do not know.;nein
+2026-11-21T14:03:12;GG1b;Grenze GraphRAG;What was the total value in US dollars of all holdings of AMUNDI across all companies in the dataset as of September 30, 2023?;USD 29,816,000,000.;I do not know.;nein
+2026-11-21T14:03:14;GG2a;Grenze GraphRAG;How many positions in the dataset were worth more than USD 1 billion as of September 30, 2023?;65 positions.;I do not know.;nein
+2026-11-21T14:03:16;CG1a;Grenze Text-to-Cypher;Which asset managers held AMAZON positions worth more than the average value of all AMAZON positions in the dataset as of September 30, 2023?;BlackRock Inc., FMR LLC, GEODE CAPITAL MANAGEMENT, LLC, MORGAN STANLEY, STATE STREET CORP.;I do not know.;nein
+2026-11-21T14:03:18;CG2a;Grenze Text-to-Cypher;What percentage of the total value of all MICROSOFT CORP holdings in the dataset did the three asset managers with the largest MICROSOFT CORP positions hold together as of September 30, 2023? Round to two decimal places.;56.39%.;I do not know.;nein
+2026-11-21T14:03:19;CG3a;Grenze Text-to-Cypher;What percentage of the total value of all PAYPAL HLDGS INC holdings in the dataset did the asset managers whose PAYPAL HLDGS INC positions were worth more than the average PAYPAL HLDGS INC position hold together as of September 30, 2023? Round to two decimal places.;73.98%.;I do not know.;nein

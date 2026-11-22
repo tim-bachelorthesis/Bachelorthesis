@@ -1,14 +1,14 @@
-# Bereinigter Datensatz (Stand: 31.10.2026)
+# Bereinigter Datensatz (Stand: 20.11.2026)
 
 Grundlage: öffentliche SEC-Daten aus dem Neo4j-Repository
 https://github.com/neo4j-product-examples/graphrag-ebook (Ordner `data`, Lizenz Apache-2.0).
-Die Originaldateien bleiben unverändert in `graphrag-ebook/data`.
+Die Originaldateien liegen unverändert im Ordner `data` des Neo4j-Repositorys.
 
 ## Inhalt dieses Ordners
 
 | Datei | Inhalt |
 |---|---|
-| `jahresberichte/` | 6 Jahresberichte (Form 10-K, Kapitel Item 1, 1A, 7, 7A) |
+| `jahresberichte/` | 6 Jahresberichte (Form 10-K). In den Graphen geladen werden die Kapitel Item 1, 1A, 7 und 7A |
 | `beteiligungen.csv` | 85 Beteiligungen (Form 13F, Stichtag 30.09.2023) von 15 Fondsgesellschaften an den 6 Unternehmen |
 | `zuordnung_berichte.csv` | manuell geprüfte Zuordnung Unternehmen → Jahresbericht |
 
@@ -39,13 +39,13 @@ Im PDF `0000950170-23-035122.pdf` sind die Kapitelmarken (`Section: Item… >`) 
 - Die Marke „Item7a“ umfasst Item 7A **und** Item 8 mit dem Jahresabschluss.
 - Fast das ganze Item 7 (Management's Discussion and Analysis) **fehlt im PDF**. Auf die Seitenzahl 36 folgt direkt 56, erhalten ist nur die Erklärung des Managements zum Jahresabschluss.
 
-Korrektur beim Laden (`skripte/einstellungen.py`, `KAPITEL_KORREKTUR`): Microsoft wird an den echten Kapitelüberschriften geteilt. Item 8 wird nicht geladen, damit alle Berichte dieselben Kapitel (Item 1, 1A, 7, 7A) enthalten. Die fehlenden MD&A-Seiten werden nicht nachgeladen. Fragen zur MD&A von Microsoft sind deshalb nicht beantwortbar und sollten nicht in den Fragenkatalog.
+Korrektur beim Laden (`skripte/einstellungen.py`, `KAPITEL_KORREKTUR`): Microsoft wird an den echten Kapitelüberschriften geteilt. Item 8 wird nicht geladen, damit alle Berichte dieselben Kapitel (Item 1, 1A, 7, 7A) enthalten. Die fehlenden MD&A-Seiten werden nicht nachgeladen. Fragen zur MD&A von Microsoft sind deshalb nicht beantwortbar und gehören nicht zu den vier Fragetypen. Die Zusatzfrage NB5a nutzt die Lücke bewusst als nicht beantwortbare Frage.
 
 Die anderen fünf Berichte wurden ebenso geprüft. Dort stimmen Kapitelmarken und Überschriften überein.
 
 ## Stichtag beim Laden als Datum
 
-In `beteiligungen.csv` steht der Stichtag (`reportCalendarOrQuarter`) als Text im US-Format, z. B. „9/30/2023“. `skripte/01_beteiligungen_laden.py` speichert ihn als Datum (`date('2023-09-30')`) an der Beteiligung (`OWNS.reportDate`). Als Text erscheint der Stichtag im Graphschema nur als „STRING“, sein Format ist für Text-to-Cypher dann nicht erkennbar, und Abfragen nach „2023-09-30“ finden nichts. Die CSV-Datei selbst bleibt unverändert. Alle 85 Beteiligungen haben denselben Stichtag, den 30.09.2023.
+In `beteiligungen.csv` steht der Stichtag (`reportCalendarOrQuarter`) als Text im US-Format, z. B. „9/30/2023“. `skripte/01_beteiligungen_laden.py` speichert ihn als Datum (`date('2023-09-30')`) an der Beteiligung (`OWNS.reportDate`). Würde der Stichtag als Text gespeichert, erschiene er im Graphschema nur als „STRING“. Text-to-Cypher könnte sein Format dann nicht erkennen, und Abfragen nach „2023-09-30“ fänden nichts. Die CSV-Datei selbst bleibt unverändert. Alle 85 Beteiligungen haben denselben Stichtag, den 30.09.2023.
 
 ## Warum wurden die Daten bereinigt? (einfach erklärt)
 
@@ -59,7 +59,7 @@ Deshalb wurde der Datensatz auf die 6 Unternehmen beschränkt, für die beides v
 
 ## Was ist der Vorteil?
 
-- **Faire Bedingungen:** Jedes Unternehmen hat Text und Zahlen. Beide Ansätze (GraphRAG und Text-to-Cypher) können also grundsätzlich jede Frage beantworten.
+- **Faire Bedingungen:** Jedes Unternehmen hat Text und Zahlen. Beide Ansätze (GraphRAG und Text-to-Cypher) können also grundsätzlich jede Frage beantworten, außer den bewusst nicht beantwortbaren Zusatzfragen.
 - **Klare Ergebnisse:** Wenn ein Ansatz eine Frage falsch beantwortet, liegt das am Ansatz selbst und nicht an fehlenden oder falschen Daten.
 - **Keine Sonderregeln:** Bei den Fragen muss nicht darauf geachtet werden, welches Unternehmen Lücken hat.
 - **Nachvollziehbar:** Jeder Bereinigungsschritt ist hier dokumentiert. Die Originaldaten bleiben unverändert erhalten, sodass alles überprüft werden kann.

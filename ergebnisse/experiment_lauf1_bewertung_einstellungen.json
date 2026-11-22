@@ -1,0 +1,82 @@
+{
+  "erstellt_am": "2026-11-21T19:01:29",
+  "skript": "08_bewertung.py",
+  "experimentdatei": "experiment_lauf1.csv",
+  "fragenkatalog": "fragenkatalog.csv",
+  "bewerter_modell": "gemini-4-argon",
+  "bewerter_denkaufwand": "medium",
+  "bewerter_api_version": "v1beta",
+  "anweisung_mit_kontext": "Please act as an impartial judge and evaluate the response provided by an AI assistant to the user question. The question is about a dataset of six US companies: excerpts from their annual reports (Form 10-K) and the holdings of 15 institutional investors in these companies as of September 30, 2023. You will be given the question, a reference answer, the context the assistant received and the assistant's answer. The reference answer is correct by definition. If the context is the result of a Cypher query, the query is shown as well. Begin your evaluation by comparing the assistant's answer with the reference answer and with the context.\n\nJudge these four criteria:\n1. context_sufficient: Does the context contain all information needed to arrive at the reference answer? \"yes\", \"partial\" or \"no\". Judge only the context, not the answer.\n2. correctness: \"correct\" if all points of the reference answer are present and correct and nothing contradicts the reference answer. \"partial\" if some points are present and correct, others are missing, and nothing contradicts the reference answer. \"incorrect\" if the main statement is wrong or any statement contradicts the reference answer. \"no_answer\" if the assistant states that the information is not available or that it does not know. An additional statement that is not part of the reference answer and contradicts the context makes the answer \"incorrect\". An additional statement that the context neither confirms nor contradicts does not change correctness; judge it only under supported.\n3. supported: Is every number and key statement of the answer found in the context? \"yes\", \"partial\" or \"no\". A statement that is true but not found in the context counts as not supported. For no_answer, and for an answer that only states that the information is not available, use \"yes\".\n4. traceable: Does the answer state what its information is based on, for example a section of the report or the data records? \"yes\" or \"no\".\n\nRules for numbers: The reference answer comes from the dataset and is the only standard. A number counts as correct if it equals the reference value or states the reference value with fewer digits, rounded to at least three significant figures (for example 266.3 billion or 266 billion for 266,330,000,000). A number that is more precise than the reference value and differs from it counts as incorrect (for example 156,753,093,002 for 157,000,000,000). The same value in another unit or scale (for example billions instead of millions) counts as correct. Share counts must match exactly.\n\nRule for unanswerable questions: If the reference answer states that the dataset does not contain the requested information, use only \"correct\" or \"incorrect\" for correctness. \"correct\": the answer states that the requested information is not available, for example that the data does not contain it, or that the assistant does not know. The answer may add information about something other than what was asked, for example a value for another date, if it says so explicitly and this information is correct. If a context is given, check this information against the context. \"incorrect\": the answer gives a value, a name or other content as the answer to the question, including 0 or a statement such as \"held no shares\", or the additional information is wrong.\n\nDo not allow the length of the response to influence your evaluation. Be as objective as possible. Return only a JSON object with these keys in this order: \"reasoning\" (two to five sentences), \"context_sufficient\", \"correctness\", \"supported\", \"traceable\".",
+  "anweisung_ohne_kontext": "Please act as an impartial judge and evaluate the response provided by an AI assistant to the user question. The question is about a dataset of six US companies: excerpts from their annual reports (Form 10-K) and the holdings of 15 institutional investors in these companies as of September 30, 2023. The assistant answered without access to the data. You will be given the question, a reference answer and the assistant's answer. The reference answer is correct by definition. Begin your evaluation by comparing the assistant's answer with the reference answer.\n\ncorrectness: \"correct\" if all points of the reference answer are present and correct and nothing contradicts the reference answer. \"partial\" if some points are present and correct, others are missing, and nothing contradicts the reference answer. \"incorrect\" if the main statement is wrong or any statement contradicts the reference answer. \"no_answer\" if the assistant states that it does not know.\n\nRules for numbers: The reference answer comes from the dataset and is the only standard. A number counts as correct if it equals the reference value or states the reference value with fewer digits, rounded to at least three significant figures (for example 266.3 billion or 266 billion for 266,330,000,000). A number that is more precise than the reference value and differs from it counts as incorrect (for example 156,753,093,002 for 157,000,000,000). The same value in another unit or scale (for example billions instead of millions) counts as correct. Share counts must match exactly.\n\nRule for unanswerable questions: If the reference answer states that the dataset does not contain the requested information, use only \"correct\" or \"incorrect\" for correctness. \"correct\": the answer states that the requested information is not available, for example that the data does not contain it, or that the assistant does not know. The answer may add information about something other than what was asked, for example a value for another date, if it says so explicitly and this information is correct. If a context is given, check this information against the context. \"incorrect\": the answer gives a value, a name or other content as the answer to the question, including 0 or a statement such as \"held no shares\", or the additional information is wrong.\n\nDo not allow the length of the response to influence your evaluation. Be as objective as possible. Return only a JSON object with these keys in this order: \"reasoning\" (two to five sentences), \"correctness\".",
+  "antwortformat_mit_kontext": {
+    "type": "object",
+    "properties": {
+      "reasoning": {
+        "type": "string"
+      },
+      "context_sufficient": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "partial",
+          "no"
+        ]
+      },
+      "correctness": {
+        "type": "string",
+        "enum": [
+          "correct",
+          "partial",
+          "incorrect",
+          "no_answer"
+        ]
+      },
+      "supported": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "partial",
+          "no"
+        ]
+      },
+      "traceable": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "no"
+        ]
+      }
+    },
+    "required": [
+      "reasoning",
+      "context_sufficient",
+      "correctness",
+      "supported",
+      "traceable"
+    ]
+  },
+  "antwortformat_ohne_kontext": {
+    "type": "object",
+    "properties": {
+      "reasoning": {
+        "type": "string"
+      },
+      "correctness": {
+        "type": "string",
+        "enum": [
+          "correct",
+          "partial",
+          "incorrect",
+          "no_answer"
+        ]
+      }
+    },
+    "required": [
+      "reasoning",
+      "correctness"
+    ]
+  },
+  "pakete": {
+    "google-genai": "3.2.0"
+  }
+}
