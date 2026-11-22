@@ -25,6 +25,21 @@ Ablauf:
   Schritt 3  Excel-Datei mit den drei Blättern schreiben
 Am Ende steht eine Kurzfassung im Terminal.
 """
+# Aufbau dieser Datei, von oben nach unten:
+#   Feste Angaben         Varianten, Spalten, Farben und Texte für die Excel-Datei
+#   Einlesen und prüfen   beide Läufe mit ihren Bewertungen einlesen, Einstellungen vergleichen
+#   Rechnen               Antworten auswählen, gleiche Urteile zählen, Spalten je Lauf benennen
+#   Excel-Bausteine       kleine Funktionen, die Zeilen und Kopfzeilen schreiben
+#   Blätter (Excel)       je Blatt der Excel-Datei eine Funktion
+#   Aufruf                Hier startet das Skript: Schritt 1 bis 3, dann Kurzfassung im Terminal.
+# Python liest zuerst alle Funktionen ein und führt dann den Teil „Aufruf“ von oben nach unten aus.
+# Eine Funktion muss dabei vor ihrem Aufruf stehen, deshalb steht der Aufruf am Ende.
+#
+# Markierungen an den Funktionen:
+#   [Excel]             arbeitet nur mit der Excel-Datei (Zellen, Formate)
+#   [Excel + Rechnung]  schreibt ins Blatt und rechnet dabei, dahinter steht, wo gerechnet wird
+# Funktionen ohne Markierung lesen, prüfen oder rechnen und schreiben nichts in die Excel-Datei.
+
 # Standardbibliothek: Befehlszeile, JSON, Zeitstempel und Dateipfade
 import argparse
 import json
@@ -38,6 +53,8 @@ from openpyxl.cell.cell import ILLEGAL_CHARACTERS_RE
 from openpyxl.styles import Alignment, Font, PatternFill
 
 import einstellungen as E
+
+# --- Feste Angaben --------------------------------------------------------------------------
 
 # Die drei Varianten je Frage und ihre Namen in der Excel-Datei (wie in 09_auswertung.py)
 VARIANTEN = ["graphrag", "text2cypher", "ohne_kontext"]
@@ -92,26 +109,32 @@ ERKLAERUNG = {
 }
 
 
-# --- Hilfsfunktionen ------------------------------------------------------------------------
-# Die Funktionen für die Blätter nutzen die Tabelle vergleich, die Liste typen und die Pfade
-# pfad_lauf1 und pfad_lauf2. Sie entstehen weiter unten, bevor die Blätter geschrieben werden.
+# --- Einlesen und prüfen --------------------------------------------------------------------
+# Diese Funktionen lesen beide Läufe ein und prüfen, ob sie sich vergleichen lassen.
+# Schritt 1 ruft sie auf.
 
 def lies(pfad):
-    """Liest eine CSV-Datei des Projekts (Semikolon, UTF-8). Alle Werte als Text, leere Felder als ""."""
+    """Liest eine CSV-Datei des Projekts (Semikolon, UTF-8). Alle Werte als Text, leere Felder als "".
+    Wofür: lies_lauf und Schritt 1 lesen damit Experiment, Bewertung und Fragenkatalog ein.
+    Alles als Text, damit pandas nichts umwandelt und die Dateien sauber zusammenpassen."""
     return pd.read_csv(pfad, sep=";", encoding="utf-8-sig", dtype=str, keep_default_na=False)
 
 
 def lies_einstellungen(pfad):
     """Liest die Einstellungen, die neben einer CSV-Datei gespeichert sind (gleicher Name mit der
     Endung _einstellungen.json), z. B. experiment_lauf2_einstellungen.json. json.loads macht
-    daraus ein Dictionary."""
+    daraus ein Dictionary.
+    Wofür: Liefert die Einstellungen beider Läufe für pruefe_gleiche_einstellungen."""
     json_pfad = pfad.with_name(pfad.stem + "_einstellungen.json")
     return json.loads(json_pfad.read_text(encoding="utf-8"))
 
 
 def lies_lauf(experiment_pfad):
     """Liest Experiment und Bewertung eines Laufs und führt sie zusammen, eine Zeile je Antwort.
-    Gibt außerdem die gespeicherten Einstellungen von Experiment und Bewertung zurück."""
+    Gibt außerdem die gespeicherten Einstellungen von Experiment und Bewertung zurück.
+    Wofür: Schritt 1 ruft sie für Lauf 1 und Lauf 2 auf. Sie bricht ab, wenn eine Datei fehlt
+    oder eine Antwort noch kein Urteil hat, damit nur vollständig bewertete Läufe verglichen
+    werden."""
     # Die Bewertung liegt neben der Experimentdatei: gleicher Name mit der Endung _bewertung.csv
     # (stem = Dateiname ohne .csv, with_name = derselbe Ordner mit einem anderen Dateinamen)
     bewertung_pfad = experiment_pfad.with_name(experiment_pfad.stem + "_bewertung.csv")
@@ -145,7 +168,10 @@ def lies_lauf(experiment_pfad):
 
 def pruefe_gleiche_einstellungen(art, lauf1, lauf2, ausnahmen):
     """Bricht ab, wenn sich die gespeicherten Einstellungen der beiden Läufe unterscheiden.
-    Die Schlüssel in ausnahmen unterscheiden sich immer (z. B. der Zeitpunkt) und zählen nicht."""
+    Die Schlüssel in ausnahmen unterscheiden sich immer (z. B. der Zeitpunkt) und zählen nicht.
+    Wofür: Stellt sicher, dass Unterschiede zwischen den Läufen nur daher kommen können, dass
+    die Modelle nicht jedes Mal gleich antworten, und nicht von geänderten Einstellungen bei
+    Experiment oder Bewertung."""
     # Jeder Schlüssel, der in einem der beiden Läufe vorkommt, wird verglichen, jeder nur einmal.
     # get liefert None, wenn es den Schlüssel in einem Lauf nicht gibt.
     unterschiede = []
@@ -160,8 +186,14 @@ def pruefe_gleiche_einstellungen(art, lauf1, lauf2, ausnahmen):
                          "Der Stabilitätscheck setzt in beiden Läufen dieselben Einstellungen voraus.")
 
 
+# --- Rechnen: Antworten auswählen und gleiche Urteile zählen --------------------------------
+# Diese Funktionen wählen Antworten aus und zählen gleiche Urteile. Das Blatt Übersicht und die
+# Kurzfassung im Terminal rufen sie auf. umbenennung braucht Schritt 2.
+
 def auswahl(typ="Gesamt", variante=None):
-    """Antworten eines Fragetyps ("Gesamt" = alle Typen), auf Wunsch nur eines Ansatzes."""
+    """Antworten eines Fragetyps ("Gesamt" = alle Typen), auf Wunsch nur eines Ansatzes.
+    Wofür: Das Blatt Übersicht und die Kurzfassung im Terminal holen sich damit die Antworten,
+    die sie gerade zählen, z. B. alle Multi-Hop-Fragen von Text-to-Cypher."""
     # vergleich[Bedingung] behält nur die Zeilen, für die die Bedingung zutrifft (wie ein Filter in Excel)
     if typ == "Gesamt":
         teil = vergleich
@@ -173,21 +205,40 @@ def auswahl(typ="Gesamt", variante=None):
 
 
 def anzahl_gleich(teil):
-    """Zahl der Antworten mit gleichem Urteil in beiden Läufen."""
+    """Zahl der Antworten mit gleichem Urteil in beiden Läufen.
+    Wofür: Liefert die Anzahl wie „8 von 10“ im Blatt Übersicht und in der Kurzfassung. Gleich
+    heißt derselbe Wert von correctness in beiden Läufen (Spalte gleich aus Schritt 2)."""
     # Der Vergleich ergibt je Antwort True (gleich) oder False, sum() zählt die True-Werte
     return int((teil["gleich"] == "ja").sum())
 
 
 def anteil_gleich(teil):
-    """Anteil der Antworten mit gleichem Urteil als Zahl zwischen 0 und 1. Excel zeigt ihn in Prozent."""
+    """Anteil der Antworten mit gleichem Urteil als Zahl zwischen 0 und 1. Excel zeigt ihn in Prozent.
+    Wofür: Der Prozentwert neben der Anzahl im Blatt Übersicht und in der Kurzfassung. Das ist
+    das Ergebnis des Stabilitätschecks."""
     # Ohne Antworten gibt es keinen Anteil, die Zelle bleibt dann leer
     if teil.empty:
         return None
     return anzahl_gleich(teil) / len(teil)
 
 
-def schreibe(blatt, zeile, werte):
-    """Schreibt eine Liste von Werten ab Spalte A in eine Zeile und gibt die Zellen zurück."""
+def umbenennung(endung):
+    """Neue Spaltennamen für die Angaben aus JE_LAUF, z. B. {"correctness": "correctness_lauf1"}.
+    Wofür: Schritt 2 stellt beide Läufe nebeneinander. Ohne die Endungen _lauf1 und _lauf2
+    hätten beide Läufe dieselben Spaltennamen."""
+    namen = {}
+    for spalte in JE_LAUF:
+        namen[spalte] = spalte + endung
+    return namen
+
+
+# --- Excel-Bausteine ------------------------------------------------------------------------
+# Diese Funktionen rechnen nichts. Sie schreiben Werte in Zellen und formatieren sie.
+
+def schreibe(blatt, zeile, werte):  # [Excel]
+    """Schreibt eine Liste von Werten ab Spalte A in eine Zeile und gibt die Zellen zurück.
+    Wofür: Jede Tabellenzeile in allen Blättern wird hiermit geschrieben. Die zurückgegebenen
+    Zellen kann der Aufrufer danach formatieren, z. B. als Prozent."""
     zellen = []
     spalte = 1   # Spalte A
     for wert in werte:
@@ -196,34 +247,35 @@ def schreibe(blatt, zeile, werte):
     return zellen
 
 
-def kopfzeile(blatt, zeile, werte):
-    """Schreibt eine fett gedruckte, farbig hinterlegte Kopfzeile."""
+def kopfzeile(blatt, zeile, werte):  # [Excel]
+    """Schreibt eine fett gedruckte, farbig hinterlegte Kopfzeile.
+    Wofür: Kopfzeilen aller Tabellen, damit sie in jedem Blatt gleich aussehen."""
     for zelle in schreibe(blatt, zeile, werte):
         zelle.font = FETT
         zelle.fill = KOPF_FARBE
 
 
-def zellwert(wert):
+def zellwert(wert):  # [Excel]
     """Bereitet einen Text für eine Excel-Zelle vor: ohne Steuerzeichen (Excel lehnt sie ab) und
-    gekürzt auf MAX_ZEICHEN_ZELLE."""
+    gekürzt auf MAX_ZEICHEN_ZELLE.
+    Wofür: Nur im Blatt Antworten. Steuerzeichen würden das Schreiben abbrechen und zu lange
+    Texte passen nicht in eine Excel-Zelle (höchstens 32.767 Zeichen)."""
     # ILLEGAL_CHARACTERS_RE findet die Steuerzeichen, sub("", ...) entfernt sie,
     # [:MAX_ZEICHEN_ZELLE] behält nur die ersten Zeichen
     return ILLEGAL_CHARACTERS_RE.sub("", wert)[:MAX_ZEICHEN_ZELLE]
 
 
-def umbenennung(endung):
-    """Neue Spaltennamen für die Angaben aus JE_LAUF, z. B. {"correctness": "correctness_lauf1"}."""
-    namen = {}
-    for spalte in JE_LAUF:
-        namen[spalte] = spalte + endung
-    return namen
+# --- Blätter (Excel) ------------------------------------------------------------------------
+# Je Blatt eine Funktion. Schritt 3 ruft sie in dieser Reihenfolge auf.
+# auswahl und die Funktionen für die Blätter nutzen die Tabelle vergleich, die Liste typen und
+# die Pfade pfad_lauf1 und pfad_lauf2. Sie entstehen weiter unten, bevor die Blätter
+# geschrieben werden.
 
-
-# --- Blätter --------------------------------------------------------------------------------
-
-def blatt_uebersicht(mappe):
+def blatt_uebersicht(mappe):  # [Excel + Rechnung] über anzahl_gleich und anteil_gleich
     """Blatt „Übersicht“: je Fragetyp und Ansatz die Zahl der Antworten mit gleichem Urteil,
-    direkt daneben ihr Anteil in Prozent."""
+    direkt daneben ihr Anteil in Prozent.
+    Wofür: Das Ergebnis des Stabilitätschecks auf einen Blick. Zeigt je Fragetyp und Ansatz, wie
+    oft das Urteil in beiden Läufen gleich blieb."""
     # Eine neue Excel-Datei hat schon ein leeres Blatt, das hier verwendet wird
     blatt = mappe.active
     blatt.title = "Übersicht"
@@ -265,8 +317,10 @@ def blatt_uebersicht(mappe):
         blatt.column_dimensions[buchstabe].width = breiten[buchstabe]
 
 
-def blatt_antworten(mappe):
-    """Blatt „Antworten“: eine Zeile je Antwort mit beiden Läufen nebeneinander, Wechsel farbig."""
+def blatt_antworten(mappe):  # [Excel]
+    """Blatt „Antworten“: eine Zeile je Antwort mit beiden Läufen nebeneinander, Wechsel farbig.
+    Wofür: Zum Nachsehen, warum ein Urteil gewechselt hat. Antwort, Begründung und Abfrage
+    beider Läufe stehen nebeneinander, Wechsel sind farbig markiert."""
     blatt = mappe.create_sheet("Antworten")
     kopfzeile(blatt, 1, SPALTEN_ANTWORTEN)
     # Zeile 1 ist die Kopfzeile, die Daten beginnen in Zeile 2. to_dict(orient="records") liefert
@@ -312,8 +366,10 @@ def blatt_antworten(mappe):
         blatt.column_dimensions[spalte[0].column_letter].width = breite
 
 
-def blatt_erklaerung(mappe):
-    """Blatt „Erklärung“: Quelldateien und Datum, danach je Blatt Beschreibung und Spalten."""
+def blatt_erklaerung(mappe):  # [Excel]
+    """Blatt „Erklärung“: Quelldateien und Datum, danach je Blatt Beschreibung und Spalten.
+    Wofür: Damit die Excel-Datei auch ohne diesen Code verständlich ist. Quelldateien und Datum
+    zeigen, aus welchen Läufen sie stammt."""
     blatt = mappe.create_sheet("Erklärung")
     blatt.cell(row=1, column=1, value="Erklärung der Blätter und Spalten").font = TITEL
     # Aus welchen Dateien und wann die Auswertung erstellt wurde

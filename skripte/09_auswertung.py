@@ -26,6 +26,20 @@ Ablauf:
   Schritt 3  Excel-Datei mit den Blättern schreiben
 Am Ende steht eine Kurzfassung der Prozentwerte im Terminal.
 """
+# Aufbau dieser Datei, von oben nach unten:
+#   Feste Angaben     Varianten, Urteile, Farben, Spalten und Texte für die Excel-Datei
+#   Rechnen           Antworten auswählen, Urteile zählen, Anteile berechnen
+#   Excel-Bausteine   kleine Funktionen, die Zeilen, Kopfzeilen und Diagramme schreiben
+#   Blätter (Excel)   je Blatt der Excel-Datei eine Funktion
+#   Aufruf            Hier startet das Skript: Schritt 1 bis 3, danach die Kurzfassung im Terminal.
+# Python liest zuerst alle Funktionen ein und führt dann den Teil „Aufruf“ von oben nach unten aus.
+# Eine Funktion muss dabei vor ihrem Aufruf stehen, deshalb steht der Aufruf am Ende.
+#
+# Markierungen an den Funktionen:
+#   [Excel]             arbeitet nur mit der Excel-Datei (Zellen, Formate, Diagramme)
+#   [Excel + Rechnung]  schreibt ins Blatt und rechnet dabei, dahinter steht, wo gerechnet wird
+# Funktionen ohne Markierung lesen oder rechnen und schreiben nichts in die Excel-Datei.
+
 # Standardbibliothek: Befehlszeile, JSON, Zeitstempel und Dateipfade
 import argparse
 import json
@@ -41,6 +55,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 
 import einstellungen as E
+
+# --- Feste Angaben --------------------------------------------------------------------------
 
 # Die drei Varianten je Frage, ihre Namen in der Excel-Datei und die möglichen Urteile des Bewerters
 VARIANTEN = ["graphrag", "text2cypher", "ohne_kontext"]
@@ -155,19 +171,21 @@ ERKLAERUNG = {
 }
 
 
-# --- Hilfsfunktionen ------------------------------------------------------------------------
-# Die Funktionen für die Blätter nutzen die Tabellen haupt, zusatz und antworten und die Listen
-# typen, gruppen und vorlagen. Sie entstehen weiter unten in Schritt 2, bevor die Blätter
-# geschrieben werden.
+# --- Rechnen: Antworten auswählen und zählen ------------------------------------------------
+# Diese Funktionen wählen Antworten aus und zählen. Die Blatt-Funktionen unten rufen sie auf.
 
 def lies(pfad):
-    """Liest eine CSV-Datei des Projekts (Semikolon, UTF-8). Alle Werte als Text, leere Felder als ""."""
+    """Liest eine CSV-Datei des Projekts (Semikolon, UTF-8). Alle Werte als Text, leere Felder als "".
+    Wofür: Schritt 1 liest damit Experiment, Bewertung und Fragenkatalog ein. Alles als Text,
+    damit pandas nichts umwandelt und die Dateien in Schritt 2 sauber zusammenpassen."""
     return pd.read_csv(pfad, sep=";", encoding="utf-8-sig", dtype=str, keep_default_na=False)
 
 
 def auswahl(typ="Gesamt", variante=None):
     """Antworten eines Fragetyps ("Gesamt" = alle vier Fragetypen, ohne Zusatzfragen), auf Wunsch
-    nur eines Ansatzes."""
+    nur eines Ansatzes.
+    Wofür: Grundlage fast aller Zahlen in der Excel-Datei. Die Blätter holen sich damit die
+    Antworten, die sie gerade zählen, z. B. alle Aggregationsfragen von GraphRAG."""
     # haupt[Bedingung] behält nur die Zeilen, für die die Bedingung zutrifft (wie ein Filter in Excel)
     if typ == "Gesamt":
         teil = haupt
@@ -179,7 +197,9 @@ def auswahl(typ="Gesamt", variante=None):
 
 
 def anteil_richtig(teil):
-    """Anteil der Antworten mit dem Urteil correct als Zahl zwischen 0 und 1. Excel zeigt ihn in Prozent."""
+    """Anteil der Antworten mit dem Urteil correct als Zahl zwischen 0 und 1. Excel zeigt ihn in Prozent.
+    Wofür: Das ist das Hauptmaß der Auswertung (Blätter Übersicht, Urteile und Vorlagen,
+    Kurzfassung im Terminal). Alle anderen Urteile zählen als nicht richtig."""
     if teil.empty:
         return None
     # Der Vergleich ergibt je Antwort True (correct) oder False. Der Mittelwert davon ist der Anteil
@@ -188,7 +208,9 @@ def anteil_richtig(teil):
 
 
 def anzahl_je_urteil(teil):
-    """Liste mit der Zahl der Antworten je Urteil, in der Reihenfolge von URTEILE."""
+    """Liste mit der Zahl der Antworten je Urteil, in der Reihenfolge von URTEILE.
+    Wofür: Blätter Urteile und Zusatzfragen. Zeigt, ob ein Ansatz eher ablehnt (no_answer) oder
+    falsch antwortet (incorrect)."""
     anzahl = []
     for urteil in URTEILE:
         # Der Vergleich ergibt je Antwort True oder False, sum() zählt die True-Werte
@@ -196,16 +218,10 @@ def anzahl_je_urteil(teil):
     return anzahl
 
 
-def ansatz_namen():
-    """Namen der drei Ansätze für die Excel-Datei, z. B. ["GraphRAG", "Text-to-Cypher", "ohne Kontext"]."""
-    namen = []
-    for variante in VARIANTEN:
-        namen.append(NAME[variante])
-    return namen
-
-
 def fall(zeile):
-    """Ordnet eine Antwort von GraphRAG oder Text-to-Cypher einem der FAELLE zu."""
+    """Ordnet eine Antwort von GraphRAG oder Text-to-Cypher einem der FAELLE zu.
+    Wofür: Trennt, ob ein Fehler schon beim Abruf der Daten entstand oder erst bei der Antwort.
+    Schritt 2 trägt den Fall in die Spalte fall ein, das Blatt „Abruf und Antwort“ zählt ihn."""
     if zeile["correctness"] == "query_error":
         return "Abfrage gescheitert"
     if zeile["context_sufficient"] == "yes":
@@ -219,8 +235,24 @@ def fall(zeile):
     return f"{daten}, {antwort}"
 
 
-def schreibe(blatt, zeile, werte):
-    """Schreibt eine Liste von Werten ab Spalte A in eine Zeile und gibt die Zellen zurück."""
+# --- Excel-Bausteine ------------------------------------------------------------------------
+# Diese Funktionen rechnen nichts. Sie schreiben Werte in Zellen, formatieren sie und bauen die
+# Diagramme. Alle Blatt-Funktionen weiter unten nutzen sie.
+
+def ansatz_namen():  # [Excel]
+    """Namen der drei Ansätze für die Excel-Datei, z. B. ["GraphRAG", "Text-to-Cypher", "ohne Kontext"].
+    Wofür: Spaltenköpfe in den Blättern Übersicht, Vorlagen und Zusatzfragen, damit dort nicht
+    die internen Namen stehen."""
+    namen = []
+    for variante in VARIANTEN:
+        namen.append(NAME[variante])
+    return namen
+
+
+def schreibe(blatt, zeile, werte):  # [Excel]
+    """Schreibt eine Liste von Werten ab Spalte A in eine Zeile und gibt die Zellen zurück.
+    Wofür: Jede Tabellenzeile in allen Blättern wird hiermit geschrieben. Die zurückgegebenen
+    Zellen kann der Aufrufer danach formatieren, z. B. als Prozent."""
     zellen = []
     spalte = 1
     for wert in werte:
@@ -229,24 +261,30 @@ def schreibe(blatt, zeile, werte):
     return zellen
 
 
-def kopfzeile(blatt, zeile, werte):
-    """Schreibt eine fett gedruckte, farbig hinterlegte Kopfzeile."""
+def kopfzeile(blatt, zeile, werte):  # [Excel]
+    """Schreibt eine fett gedruckte, farbig hinterlegte Kopfzeile.
+    Wofür: Kopfzeilen aller Tabellen, damit sie in jedem Blatt gleich aussehen."""
     for zelle in schreibe(blatt, zeile, werte):
         zelle.font = FETT
         zelle.fill = KOPF_FARBE
 
 
-def zellwert(wert):
+def zellwert(wert):  # [Excel]
     """Bereitet einen Text für eine Excel-Zelle vor: Ganzzahlen als Zahl, sonst Text ohne
-    Steuerzeichen (Excel lehnt sie ab) und gekürzt auf MAX_ZEICHEN_ZELLE."""
+    Steuerzeichen (Excel lehnt sie ab) und gekürzt auf MAX_ZEICHEN_ZELLE.
+    Wofür: Nur im Blatt Antworten. Ohne diesen Schritt stünden Zahlen als Text in der Zelle,
+    Steuerzeichen würden das Schreiben abbrechen und zu lange Texte passen nicht in eine
+    Excel-Zelle (höchstens 32.767 Zeichen)."""
     if wert.isdigit():
         return int(wert)
     # ILLEGAL_CHARACTERS_RE beschreibt die Steuerzeichen, sub("", ...) entfernt sie
     return ILLEGAL_CHARACTERS_RE.sub("", wert)[:MAX_ZEICHEN_ZELLE]
 
 
-def saeulendiagramm(titel, gestapelt):
-    """Säulendiagramm mit Prozentachse. gestapelt=True: eine Säule je Ansatz, aufgeteilt nach Urteilen."""
+def saeulendiagramm(titel, gestapelt):  # [Excel]
+    """Säulendiagramm mit Prozentachse. gestapelt=True: eine Säule je Ansatz, aufgeteilt nach Urteilen.
+    Wofür: Alle Diagramme der Datei entstehen hieraus, damit sie gleich aussehen. Nebeneinander
+    im Blatt Übersicht, gestapelt im Blatt Urteile."""
     diagramm = BarChart()
     diagramm.type = "col"
     diagramm.title = titel
@@ -265,20 +303,29 @@ def saeulendiagramm(titel, gestapelt):
     return diagramm
 
 
-def faerbe(diagramm, farben):
+def faerbe(diagramm, farben):  # [Excel]
     """Gibt den Datenreihen eines Diagramms der Reihe nach die festen Farben aus der Liste:
-    die erste Datenreihe bekommt die erste Farbe, die zweite die zweite usw."""
+    die erste Datenreihe bekommt die erste Farbe, die zweite die zweite usw.
+    Wofür: Jeder Ansatz und jedes Urteil hat in allen Diagrammen dieselbe Farbe (FARBE_ANSATZ,
+    FARBE_URTEIL). Das erleichtert den Vergleich zwischen den Diagrammen."""
     for nr in range(len(farben)):
         serie = diagramm.series[nr]
         serie.graphicalProperties.solidFill = farben[nr]        # Füllfarbe der Säulen
         serie.graphicalProperties.line.solidFill = farben[nr]   # Farbe des Rands
 
 
-# --- Blätter --------------------------------------------------------------------------------
+# --- Blätter (Excel) ------------------------------------------------------------------------
+# Je Blatt eine Funktion. Schritt 3 ruft sie in dieser Reihenfolge auf. Die Zahlen kommen aus den
+# Funktionen unter „Rechnen“ oder werden in der Blatt-Funktion selbst gezählt (siehe Markierung).
+# Die Funktionen für die Blätter nutzen die Tabellen haupt, zusatz und antworten und die Listen
+# typen, gruppen und vorlagen. Sie entstehen weiter unten in Schritt 2, bevor die Blätter
+# geschrieben werden.
 
-def blatt_uebersicht(mappe):
+def blatt_uebersicht(mappe):  # [Excel + Rechnung] über anteil_richtig
     """Blatt „Übersicht“: Anteil richtiger Antworten je Fragetyp und Ansatz, darunter Gesamt,
-    rechts daneben ein Säulendiagramm."""
+    rechts daneben ein Säulendiagramm.
+    Wofür: Das Hauptergebnis auf einen Blick, die Ansätze je Fragetyp im Vergleich. Die Anzahlen
+    zu den Prozentwerten stehen im Blatt Urteile."""
     # Eine neue Excel-Datei hat schon ein leeres Blatt, das hier verwendet wird
     blatt = mappe.active
     blatt.title = "Übersicht"
@@ -336,9 +383,11 @@ def blatt_uebersicht(mappe):
         blatt.column_dimensions[buchstabe].width = breiten[buchstabe]
 
 
-def blatt_urteile(mappe):
+def blatt_urteile(mappe):  # [Excel + Rechnung] über anzahl_je_urteil und anteil_richtig
     """Blatt „Urteile“: je Fragetyp ein Block mit der Anzahl je Urteil und einem gestapelten
-    Säulendiagramm, am Ende alle Fragetypen zusammen."""
+    Säulendiagramm, am Ende alle Fragetypen zusammen.
+    Wofür: Liefert die Anzahlen zu den Prozentwerten der Übersicht (z. B. 15 von 20) und zeigt,
+    welche Art von Fehler ein Ansatz macht."""
     blatt = mappe.create_sheet("Urteile")
     blatt.cell(row=1, column=1, value="Urteile des Bewerters je Fragetyp und Ansatz (Anzahl der Antworten)").font = TITEL
     # Farben der Urteile für alle Diagramme dieses Blatts
@@ -379,9 +428,11 @@ def blatt_urteile(mappe):
         blatt.column_dimensions[buchstabe].width = 13
 
 
-def blatt_abruf_und_antwort(mappe):
+def blatt_abruf_und_antwort(mappe):  # [Excel + Rechnung] zählt die Fälle selbst
     """Blatt „Abruf und Antwort“: je Ansatz, wie viele Antworten auf jeden Fall entfallen,
-    je Fragetyp und gesamt."""
+    je Fragetyp und gesamt.
+    Wofür: Zeigt je Ansatz, ob Fehler an fehlenden Daten lagen oder trotz vollständiger Daten
+    bei der Antwort entstanden."""
     blatt = mappe.create_sheet("Abruf und Antwort")
     blatt.cell(row=1, column=1, value="In welchem Schritt ging es schief? Schritt 1 holt die Daten, "
                                       "Schritt 2 formuliert die Antwort.").font = TITEL
@@ -414,9 +465,11 @@ def blatt_abruf_und_antwort(mappe):
         blatt.column_dimensions[get_column_letter(spalte)].width = 13
 
 
-def blatt_vorlagen(mappe):
+def blatt_vorlagen(mappe):  # [Excel + Rechnung] über anteil_richtig
     """Blatt „Vorlagen“: Anteil richtiger Antworten je Vorlage und Ansatz. Unter den Vorlagen
-    jedes Fragetyps steht zum Vergleich der Wert des ganzen Fragetyps."""
+    jedes Fragetyps steht zum Vergleich der Wert des ganzen Fragetyps.
+    Wofür: Prüft, ob ein Unterschied zwischen den Ansätzen von allen Vorlagen eines Fragetyps
+    kommt oder vor allem von einer. Abwandlungen derselben Vorlage sind nicht unabhängig."""
     blatt = mappe.create_sheet("Vorlagen")
     blatt.cell(row=1, column=1, value="Anteil richtiger Antworten (Urteil „correct“) je Vorlage und Ansatz").font = TITEL
     blatt.cell(row=2, column=1, value="Vorlage = frage_id ohne den Buchstaben der Abwandlung, z. B. FA1a → FA1. "
@@ -460,9 +513,11 @@ def blatt_vorlagen(mappe):
         blatt.column_dimensions[buchstabe].width = breiten[buchstabe]
 
 
-def blatt_zusatzfragen(mappe):
+def blatt_zusatzfragen(mappe):  # [Excel + Rechnung] über anzahl_je_urteil
     """Blatt „Zusatzfragen“: oben je Gruppe und Ansatz die Anzahl je Urteil, darunter je Frage das
-    Urteil jedes Ansatzes. Die Zusatzfragen gehen in kein anderes Blatt außer „Antworten“ ein."""
+    Urteil jedes Ansatzes. Die Zusatzfragen gehen in kein anderes Blatt außer „Antworten“ ein.
+    Wofür: Wertet die Zusatzfragen getrennt aus, damit sie das Hauptergebnis nicht beeinflussen.
+    Zeigt, ob ein Ansatz fehlende Angaben erkennt und wie er sich an seinen Grenzen verhält."""
     blatt = mappe.create_sheet("Zusatzfragen")
     blatt.cell(row=1, column=1, value="Zusatzfragen: Urteile des Bewerters (Anzahl der Antworten)").font = TITEL
     blatt.cell(row=2, column=1, value="Nicht im Gesamtergebnis. Bei nicht beantwortbaren Fragen ist eine Antwort "
@@ -519,9 +574,12 @@ def blatt_zusatzfragen(mappe):
         blatt.column_dimensions[buchstabe].width = breiten[buchstabe]
 
 
-def blatt_antworten(mappe):
+def blatt_antworten(mappe):  # [Excel]
     """Blatt „Antworten“: eine Zeile je Antwort mit den Spalten aus SPALTEN_ANTWORTEN,
-    mit Filter und fixierter Kopfzeile."""
+    mit Filter und fixierter Kopfzeile.
+    Wofür: Zum Nachschlagen und für die Fehleranalyse. Mit dem Filter lassen sich z. B. alle
+    Antworten eines Ansatzes oder eines Falls anzeigen. Der volle Kontext steht nur in der
+    Experimentdatei."""
     blatt = mappe.create_sheet("Antworten")
     kopfzeile(blatt, 1, SPALTEN_ANTWORTEN)
     # Zeile 1 ist die Kopfzeile, die Daten beginnen in Zeile 2. to_dict(orient="records") liefert
@@ -563,9 +621,11 @@ def blatt_antworten(mappe):
         blatt.column_dimensions[spalte[0].column_letter].width = breite
 
 
-def blatt_erklaerung(mappe, experiment_pfad, bewertung_pfad):
+def blatt_erklaerung(mappe, experiment_pfad, bewertung_pfad):  # [Excel]
     """Blatt „Erklärung“: Quelldateien und Datum, danach je Blatt eine Beschreibung und die
-    Bedeutung der Spalten (aus ERKLAERUNG)."""
+    Bedeutung der Spalten (aus ERKLAERUNG).
+    Wofür: Damit die Excel-Datei auch ohne diesen Code verständlich ist. Quelldateien und Datum
+    zeigen, aus welchem Lauf sie stammt."""
     blatt = mappe.create_sheet("Erklärung")
     blatt.cell(row=1, column=1, value="Erklärung der Blätter und Spalten").font = TITEL
     # Aus welchen Dateien und wann die Auswertung erstellt wurde

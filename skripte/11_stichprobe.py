@@ -45,6 +45,23 @@ Ablauf von werte_aus() (Schritt 2 der Stichprobe):
                                                                    blatt_erklaerung()
   Kurzfassung im Terminal                                          zeige_uebereinstimmung()
 """
+# Aufbau dieser Datei, von oben nach unten:
+#   Feste Angaben              Ansätze, erlaubte Werte, Spalten, Farben und Texte
+#   Hilfsfunktionen: Daten     einlesen, Kontextdateien schreiben, zählen (für beide Schritte)
+#   Hilfsfunktionen: Excel     Zellen, Links und Spaltenbreiten (für beide Schritte)
+#   Schritt 1 der Stichprobe   Prüfliste erstellen, Ablauf in erstelle_pruefliste
+#   Schritt 2 der Stichprobe   ausgefüllte Prüfliste auswerten, Ablauf in werte_aus
+#   Aufruf                     Hier startet das Skript: ohne --auswerten Schritt 1, mit Schritt 2.
+# Python liest zuerst alle Funktionen ein und führt dann den Teil „Aufruf“ aus. Eine Funktion muss
+# dabei vor ihrem Aufruf stehen, deshalb steht der Aufruf am Ende.
+#
+# Markierungen an den Funktionen:
+#   [Excel]                arbeitet nur mit einer Excel-Datei (Zellen, Formate, Links, Lesen)
+#   [Excel + Rechnung]     schreibt ins Blatt und rechnet dabei, dahinter steht, wo gerechnet wird
+#   [Terminal + Rechnung]  schreibt die Kurzfassung ins Terminal und rechnet dafür selbst
+#   [Ablauf + Excel]       steuert einen Schritt der Stichprobe, schreibt am Ende eine Excel-Datei
+# Funktionen ohne Markierung lesen, prüfen oder rechnen und schreiben nichts in eine Excel-Datei.
+
 # Standardbibliothek: Befehlszeile, JSON, Zeitstempel und Dateipfade
 import argparse
 import json
@@ -179,15 +196,20 @@ ERKLAERUNG = {
 }
 
 
-# --- Hilfsfunktionen ------------------------------------------------------------------------
+# --- Hilfsfunktionen: Daten -----------------------------------------------------------------
+# Einlesen, Kontextdateien schreiben und zählen. Beide Schritte der Stichprobe nutzen sie.
 
 def lies(pfad):
-    """Liest eine CSV-Datei des Projekts (Semikolon, UTF-8). Alle Werte als Text, leere Felder als ""."""
+    """Liest eine CSV-Datei des Projekts (Semikolon, UTF-8). Alle Werte als Text, leere Felder als "".
+    Wofür: lies_antworten liest damit Experiment, Bewertung und Fragenkatalog ein. Alles als
+    Text, damit pandas nichts umwandelt und die Dateien sauber zusammenpassen."""
     return pd.read_csv(pfad, sep=";", encoding="utf-8-sig", dtype=str, keep_default_na=False)
 
 
 def dateien(experiment_pfad):
-    """Pfade aller Dateien der Stichprobe. Sie liegen neben der Experimentdatei."""
+    """Pfade aller Dateien der Stichprobe. Sie liegen neben der Experimentdatei.
+    Wofür: Beide Schritte der Stichprobe finden ihre Dateien über diese eine Stelle. So stimmen
+    die Namen in Schritt 1 und Schritt 2 immer überein."""
     # stem = Dateiname ohne Endung, z. B. experiment_lauf1. with_name ergibt denselben Ordner mit
     # einem anderen Dateinamen, z. B. ergebnisse/experiment_lauf1_stichprobe_pruefliste.xlsx.
     basis = experiment_pfad.stem + "_stichprobe"
@@ -199,7 +221,10 @@ def dateien(experiment_pfad):
 
 def lies_antworten(experiment_pfad):
     """Liest Experiment, Bewertung und Fragenkatalog und führt sie zusammen, eine Zeile je Antwort.
-    Gibt außerdem den Fragenkatalog, die Bewertungsdatei und den Namen des Katalogs zurück."""
+    Gibt außerdem den Fragenkatalog, die Bewertungsdatei und den Namen des Katalogs zurück.
+    Wofür: Beide Schritte brauchen jede Antwort mit Musterlösung und Urteil des Bewerters. Sie
+    bricht ab, wenn ein Urteil fehlt, weil sich eine Antwort ohne Urteil nicht vergleichen
+    lässt."""
     # Die Bewertung liegt neben der Experimentdatei: gleicher Name mit der Endung _bewertung.csv
     bewertung_pfad = experiment_pfad.with_name(experiment_pfad.stem + "_bewertung.csv")
     # Beide Dateien müssen vorhanden sein
@@ -238,7 +263,9 @@ def lies_antworten(experiment_pfad):
 
 def typen_in_reihenfolge(katalog, tabelle):
     """Fragetypen in der Reihenfolge des Fragenkatalogs, jeder einmal und nur die in der Tabelle
-    vorkommenden."""
+    vorkommenden.
+    Wofür: Die Fragetypen erscheinen in der Auswahl, im Terminal und in der Übersicht in
+    derselben Reihenfolge wie im Fragenkatalog."""
     typen_in_tabelle = list(tabelle["typ"])
     typen = []
     for typ in katalog["typ"]:
@@ -247,51 +274,11 @@ def typen_in_reihenfolge(katalog, tabelle):
     return typen
 
 
-def schreibe(blatt, zeile, werte):
-    """Schreibt eine Liste von Werten ab Spalte A in eine Zeile und gibt die Zellen zurück."""
-    zellen = []
-    spalte = 1   # Spalte A
-    for wert in werte:
-        zellen.append(blatt.cell(row=zeile, column=spalte, value=wert))
-        spalte = spalte + 1
-    return zellen
-
-
-def kopfzeile(blatt, zeile, werte):
-    """Schreibt eine fett gedruckte, farbig hinterlegte Kopfzeile und gibt die Zellen zurück."""
-    zellen = schreibe(blatt, zeile, werte)
-    for zelle in zellen:
-        zelle.font = FETT
-        zelle.fill = KOPF_FARBE
-    return zellen
-
-
-def zellwert(wert):
-    """Bereitet einen Wert für eine Excel-Zelle vor. Texte ohne Steuerzeichen (Excel lehnt sie ab)
-    und gekürzt auf MAX_ZEICHEN_ZELLE, Zahlen unverändert."""
-    # Zahlen (z. B. die Spalte nr) bleiben, wie sie sind
-    if not isinstance(wert, str):
-        return wert
-    # ILLEGAL_CHARACTERS_RE findet die Steuerzeichen, sub("", ...) entfernt sie,
-    # [:MAX_ZEICHEN_ZELLE] behält nur die ersten Zeichen
-    return ILLEGAL_CHARACTERS_RE.sub("", wert)[:MAX_ZEICHEN_ZELLE]
-
-
-def kontext_fuer_zelle(kontext, dateiname):
-    """Kontext für die Zelle. Ist er zu lang, wird er gekürzt und am Ende auf die Textdatei verwiesen."""
-    kontext = ILLEGAL_CHARACTERS_RE.sub("", kontext)
-    if len(kontext) <= MAX_ZEICHEN_ZELLE:
-        return kontext
-    # {:,} schreibt die Zahl mit Komma als Tausendertrenner (51,894), replace macht daraus 51.894
-    laenge = f"{len(kontext):,}".replace(",", ".")
-    hinweis = f"\n[gekürzt, {laenge} Zeichen, vollständig in {dateiname}]"
-    # Vom Kontext nur so viel, dass er zusammen mit dem Hinweis genau in die Zelle passt
-    return kontext[:MAX_ZEICHEN_ZELLE - len(hinweis)] + hinweis
-
-
 def schreibe_kontextdatei(ordner, zeile, stellen):
     """Schreibt Frage, Antwort, Abfrage und den vollständigen Kontext einer Antwort in eine
-    Textdatei und gibt den Dateinamen zurück, z. B. 07_FA1a.txt."""
+    Textdatei und gibt den Dateinamen zurück, z. B. 07_FA1a.txt.
+    Wofür: Der Kontext ist oft länger, als eine Excel-Zelle fasst. In der Textdatei steht er
+    vollständig, damit sich supported_eigen am ganzen Kontext prüfen lässt."""
     # Dateiname: Nummer mit führenden Nullen, damit die Dateien im Ordner richtig sortiert sind,
     # dazu die frage_id. zfill füllt links mit Nullen auf, z. B. "7".zfill(2) -> "07".
     nummer = str(zeile["nr"]).zfill(stellen)
@@ -311,25 +298,87 @@ def schreibe_kontextdatei(ordner, zeile, stellen):
 
 
 def anzahl_in_gruppe(tabelle, typ, variante):
-    """Zahl der Zeilen einer Tabelle mit diesem Fragetyp und Ansatz."""
+    """Zahl der Zeilen einer Tabelle mit diesem Fragetyp und Ansatz.
+    Wofür: Zählt für die Auswahl (JSON) und die Kurzfassung im Terminal, wie viele Antworten je
+    Fragetyp und Ansatz infrage kamen und wie viele gezogen wurden."""
     # Beide Bedingungen ergeben je Zeile True oder False, & verbindet sie mit "und", sum() zählt die True-Werte
     return int(((tabelle["typ"] == typ) & (tabelle["variante"] == variante)).sum())
 
 
-def als_link(zelle, ziel):
-    """Macht aus einer Zelle einen Link auf eine Datei (Pfad relativ zur Excel-Datei)."""
+# --- Hilfsfunktionen: Excel -----------------------------------------------------------------
+# Diese Funktionen rechnen nichts. Sie schreiben Zellen, Links und Spaltenbreiten.
+# Beide Schritte der Stichprobe nutzen sie.
+
+def schreibe(blatt, zeile, werte):  # [Excel]
+    """Schreibt eine Liste von Werten ab Spalte A in eine Zeile und gibt die Zellen zurück.
+    Wofür: Jede Tabellenzeile in beiden Excel-Dateien wird hiermit geschrieben. Die
+    zurückgegebenen Zellen kann der Aufrufer danach formatieren."""
+    zellen = []
+    spalte = 1   # Spalte A
+    for wert in werte:
+        zellen.append(blatt.cell(row=zeile, column=spalte, value=wert))
+        spalte = spalte + 1
+    return zellen
+
+
+def kopfzeile(blatt, zeile, werte):  # [Excel]
+    """Schreibt eine fett gedruckte, farbig hinterlegte Kopfzeile und gibt die Zellen zurück.
+    Wofür: Kopfzeilen aller Tabellen, damit sie in beiden Excel-Dateien gleich aussehen. Die
+    zurückgegebenen Zellen braucht die Prüfliste, um die Spalten zum Ausfüllen gelb zu färben."""
+    zellen = schreibe(blatt, zeile, werte)
+    for zelle in zellen:
+        zelle.font = FETT
+        zelle.fill = KOPF_FARBE
+    return zellen
+
+
+def zellwert(wert):  # [Excel]
+    """Bereitet einen Wert für eine Excel-Zelle vor. Texte ohne Steuerzeichen (Excel lehnt sie ab)
+    und gekürzt auf MAX_ZEICHEN_ZELLE, Zahlen unverändert.
+    Wofür: Prüfliste und Blatt Vergleich. Steuerzeichen würden das Schreiben abbrechen und zu
+    lange Texte passen nicht in eine Excel-Zelle (höchstens 32.767 Zeichen). Zahlen wie nr
+    bleiben Zahlen, damit Excel nach ihnen sortieren kann."""
+    # Zahlen (z. B. die Spalte nr) bleiben, wie sie sind
+    if not isinstance(wert, str):
+        return wert
+    # ILLEGAL_CHARACTERS_RE findet die Steuerzeichen, sub("", ...) entfernt sie,
+    # [:MAX_ZEICHEN_ZELLE] behält nur die ersten Zeichen
+    return ILLEGAL_CHARACTERS_RE.sub("", wert)[:MAX_ZEICHEN_ZELLE]
+
+
+def kontext_fuer_zelle(kontext, dateiname):  # [Excel]
+    """Kontext für die Zelle. Ist er zu lang, wird er gekürzt und am Ende auf die Textdatei verwiesen.
+    Wofür: Zeigt den Kontext direkt in der Prüfliste und im Blatt Vergleich. Der Hinweis am Ende
+    macht klar, dass ein Teil fehlt und wo der vollständige Kontext steht."""
+    kontext = ILLEGAL_CHARACTERS_RE.sub("", kontext)
+    if len(kontext) <= MAX_ZEICHEN_ZELLE:
+        return kontext
+    # {:,} schreibt die Zahl mit Komma als Tausendertrenner (51,894), replace macht daraus 51.894
+    laenge = f"{len(kontext):,}".replace(",", ".")
+    hinweis = f"\n[gekürzt, {laenge} Zeichen, vollständig in {dateiname}]"
+    # Vom Kontext nur so viel, dass er zusammen mit dem Hinweis genau in die Zelle passt
+    return kontext[:MAX_ZEICHEN_ZELLE - len(hinweis)] + hinweis
+
+
+def als_link(zelle, ziel):  # [Excel]
+    """Macht aus einer Zelle einen Link auf eine Datei (Pfad relativ zur Excel-Datei).
+    Wofür: Die Spalte kontextdatei öffnet die Textdatei mit dem vollständigen Kontext per Klick."""
     zelle.hyperlink = ziel
     zelle.font = Font(color="0563C1", underline="single")   # blau und unterstrichen wie ein Link
 
 
-def spaltenbuchstabe(spalten, name):
+def spaltenbuchstabe(spalten, name):  # [Excel]
     """Buchstabe einer Spalte in der Excel-Datei, z. B. G für correctness_eigen. index() zählt ab 0,
-    Excel-Spalten ab 1, deshalb + 1. get_column_letter macht aus der Nummer den Buchstaben."""
+    Excel-Spalten ab 1, deshalb + 1. get_column_letter macht aus der Nummer den Buchstaben.
+    Wofür: Auswahllisten und Spaltenbreiten brauchen den Buchstaben einer Spalte. So stimmt er
+    auch, wenn sich die Reihenfolge der Spalten ändert."""
     return get_column_letter(spalten.index(name) + 1)
 
 
-def spaltenbreiten(blatt, lange_texte, breite_lang=50):
-    """Lange Texte fest breite_lang Zeichen, sonst nach dem längsten Eintrag (10 bis 30 Zeichen)."""
+def spaltenbreiten(blatt, lange_texte, breite_lang=50):  # [Excel]
+    """Lange Texte fest breite_lang Zeichen, sonst nach dem längsten Eintrag (10 bis 30 Zeichen).
+    Wofür: Prüfliste und Blatt Vergleich bekommen lesbare Spaltenbreiten, lange Texte eine feste
+    Breite mit Zeilenumbruch."""
     # Je Spalte: längster Eintrag plus 2 Zeichen, mindestens 10 und höchstens 30 Zeichen.
     # Gezählt werden höchstens die ersten 100 Zeichen eines Eintrags ([:100]).
     # blatt.columns liefert die Spalten des Blatts, jede als Folge ihrer Zellen.
@@ -357,7 +406,10 @@ def spaltenbreiten(blatt, lange_texte, breite_lang=50):
 
 def ziehe_stichprobe(antworten, anzahl, experiment_name):
     """Wählt je Fragetyp und Ansatz zufällig `anzahl` Antworten aus. Gibt alle infrage kommenden
-    Antworten (kandidaten) und die Stichprobe mit laufender Nummer nr zurück."""
+    Antworten (kandidaten) und die Stichprobe mit laufender Nummer nr zurück.
+    Wofür: Legt fest, welche Antworten selbst bewertet werden (mit den Einstellungen 6 je
+    Fragetyp und Ansatz, also 48). Der feste Startwert macht die Auswahl wiederholbar, und die
+    Urteile des Bewerters spielen bei der Auswahl keine Rolle."""
     # Infrage kommen Antworten aus Lauf 1 von GraphRAG und Text-to-Cypher mit status ok (eine
     # gescheiterte Abfrage hat kein Urteil des Bewerters), nur aus den vier Fragetypen.
     # & verbindet die Bedingungen mit "und", isin prüft, ob der Wert in der Liste steht.
@@ -378,10 +430,12 @@ def ziehe_stichprobe(antworten, anzahl, experiment_name):
     return kandidaten, stichprobe
 
 
-def blatt_pruefliste(mappe, stichprobe, ordnername):
+def blatt_pruefliste(mappe, stichprobe, ordnername):  # [Excel]
     """Blatt „Prüfliste“: eine Zeile je Antwort der Stichprobe. Die Spalten für das eigene Urteil
     sind leer und gelb und haben eine Auswahlliste. Die Spalte kontextdatei verweist mit einem
-    Link auf die Textdatei im Ordner `ordnername`."""
+    Link auf die Textdatei im Ordner `ordnername`.
+    Wofür: Die Liste zum Ausfüllen der eigenen Urteile. Das Urteil des Bewerters fehlt bewusst,
+    damit es die eigene Bewertung nicht beeinflusst."""
     # Eine neue Excel-Datei hat schon ein leeres Blatt, das hier verwendet wird
     blatt = mappe.active
     blatt.title = "Prüfliste"
@@ -434,9 +488,11 @@ def blatt_pruefliste(mappe, stichprobe, ordnername):
     blatt.column_dimensions[spaltenbuchstabe(SPALTEN_PRUEFLISTE, "kontext")].width = 60
 
 
-def blatt_anleitung(mappe, angaben):
+def blatt_anleitung(mappe, angaben):  # [Excel]
     """Blatt „Anleitung“: Vorgehen (ANLEITUNG), Bedeutung der Werte und Zahlenregel (WERTE),
-    darunter die Angaben zur Auswahl als Paare aus Beschriftung und Wert."""
+    darunter die Angaben zur Auswahl als Paare aus Beschriftung und Wert.
+    Wofür: Erklärt beim Ausfüllen, welche Werte erlaubt sind und dass dieselben Regeln gelten
+    wie für den Bewerter. Die Angaben zur Auswahl zeigen, woher die Stichprobe stammt."""
     anleitung = mappe.create_sheet("Anleitung")
     anleitung.cell(row=1, column=1, value="Anleitung zur Prüfliste").font = TITEL
     # Excel passt die Zeilenhöhe bei umbrochenem Text nicht immer selbst an. Deshalb wird sie
@@ -472,9 +528,11 @@ def blatt_anleitung(mappe, angaben):
     anleitung.column_dimensions["C"].width = 110
 
 
-def zeige_ziehung(kandidaten, stichprobe, typen, anzahl, pfade):
+def zeige_ziehung(kandidaten, stichprobe, typen, anzahl, pfade):  # [Terminal + Rechnung]
     """Kurzfassung im Terminal: je Fragetyp und Ansatz, wie viele der infrage kommenden Antworten
-    in der Stichprobe sind, und wo die Dateien liegen."""
+    in der Stichprobe sind, und wo die Dateien liegen.
+    Wofür: Zeigt nach dem Ziehen sofort, ob jede Gruppe voll besetzt ist und wo die Dateien
+    liegen."""
     # Die Angaben nach dem Doppelpunkt ({...:14}, {...:>9}) legen die Breite fest
     # (> rechtsbündig, < linksbündig), damit die Spalten untereinander stehen.
     print(f"Kandidaten: {len(kandidaten)} Antworten aus Lauf {LAUF} "
@@ -505,8 +563,10 @@ def zeige_ziehung(kandidaten, stichprobe, typen, anzahl, pfade):
     print(f"  {pfade['auswahl'].relative_to(E.PROJEKT)}")
 
 
-def erstelle_pruefliste(experiment_pfad, anzahl):
-    """Schritt 1 der Stichprobe: zieht die Stichprobe und schreibt Kontextdateien, Auswahl und Prüfliste."""
+def erstelle_pruefliste(experiment_pfad, anzahl):  # [Ablauf + Excel] schreibt am Ende die Prüfliste
+    """Schritt 1 der Stichprobe: zieht die Stichprobe und schreibt Kontextdateien, Auswahl und Prüfliste.
+    Wofür: Schritt 1 der Stichprobe, aufgerufen ohne --auswerten. Bricht ab, wenn es die
+    Stichprobe schon gibt, damit keine Eintragungen überschrieben werden."""
     pfade = dateien(experiment_pfad)
     # Eine vorhandene Prüfliste nie überschreiben, sonst gehen Eintragungen verloren.
     # vorhanden: Namen der Dateien und Ordner der Stichprobe, die es schon gibt.
@@ -580,9 +640,11 @@ def erstelle_pruefliste(experiment_pfad, anzahl):
 
 # --- Schritt 2 der Stichprobe: ausgefüllte Prüfliste auswerten ------------------------------
 
-def lies_pruefliste(pfad):
+def lies_pruefliste(pfad):  # [Excel] liest die ausgefüllte Prüfliste
     """Liest aus der ausgefüllten Prüfliste je Zeile nr, frage_id und die eigenen Eintragungen,
-    jeweils als Text ohne Leerzeichen am Rand."""
+    jeweils als Text ohne Leerzeichen am Rand.
+    Wofür: Holt die eigenen Urteile aus der ausgefüllten Excel-Datei. Leerzeichen am Rand werden
+    entfernt, damit z. B. „correct “ trotzdem als correct zählt."""
     # Excel-Datei öffnen. data_only=True liefert die angezeigten Werte, nicht etwaige Formeln.
     mappe = load_workbook(pfad, data_only=True)
     if "Prüfliste" not in mappe.sheetnames:
@@ -627,7 +689,9 @@ def pruefe_eintragungen(eintragungen, auswahl):
     """Prüft, ob jede Nummer der Auswahl genau einmal vorkommt, mit derselben Frage wie bei der
     Auswahl, und ob beide eigenen Urteile einen erlaubten Wert haben. Alle Probleme werden
     gesammelt und zusammen gemeldet, damit nicht nach jedem einzelnen neu gestartet werden muss.
-    Gibt die Eintragungen als Tabelle zurück."""
+    Gibt die Eintragungen als Tabelle zurück.
+    Wofür: Verhindert, dass Tippfehler, leere Zellen oder verschobene Zeilen unbemerkt in die
+    Übereinstimmung und in Kappa eingehen."""
     # Nummer -> frage_id laut Auswahl, z. B. erwartet[3] -> "FA1a"
     erwartet = {}
     for antwort in auswahl["antworten"]:
@@ -676,7 +740,10 @@ def pruefe_eintragungen(eintragungen, auswahl):
 
 def fuehre_zusammen(auswahl, eintragungen, antworten, experiment_name):
     """Stellt zu jeder ausgewählten Antwort Frage, Antwort, Kontext, die Urteile des Bewerters und
-    die eigenen Urteile zusammen und vermerkt je Feld, ob beide Urteile gleich sind."""
+    die eigenen Urteile zusammen und vermerkt je Feld, ob beide Urteile gleich sind.
+    Wofür: Stellt je Antwort eigenes Urteil und Urteil des Bewerters nebeneinander. Die Spalten
+    correctness_gleich und supported_gleich sind die Grundlage für die Übereinstimmung in
+    Prozent."""
     # Die Urteile des Bewerters bekommen die Endung _bewerter, damit sie neben den eigenen stehen können
     antworten = antworten.rename(columns={"correctness": "correctness_bewerter", "supported": "supported_bewerter"})
     # Die ausgewählten Antworten aus der JSON-Datei als Tabelle (nr, frage_id, variante, kontextdatei).
@@ -710,7 +777,9 @@ def kappa(vergleich):
              beim eigenen Urteil mal sein Anteil beim Bewerter, addiert über alle Werte
       Kappa  (p_o - p_e) / (1 - p_e)
     Gibt (Kappa, p_o, p_e) zurück. Haben beide Seiten nur denselben einen Wert vergeben, ist
-    p_e = 1 und Kappa nicht berechenbar. Dann ist Kappa None."""
+    p_e = 1 und Kappa nicht berechenbar. Dann ist Kappa None.
+    Wofür: Zeigt, ob der Bewerter zuverlässig urteilt. Liegt Kappa über KAPPA_SCHWELLE aus
+    einstellungen.py, gilt er als zuverlässig."""
     n = len(vergleich)
     eigen = vergleich["correctness_eigen"]
     bewerter = vergleich["correctness_bewerter"]
@@ -729,9 +798,11 @@ def kappa(vergleich):
     return (p_o - p_e) / (1 - p_e), p_o, p_e
 
 
-def blatt_kappa(blatt, zeile, vergleich):
+def blatt_kappa(blatt, zeile, vergleich):  # [Excel + Rechnung] über kappa
     """Schreibt ab `zeile` die Berechnung von Cohens Kappa (correctness, alle Antworten) und gibt
-    die nächste freie Zeile zurück."""
+    die nächste freie Zeile zurück.
+    Wofür: Zeigt neben Kappa auch p_o und p_e, damit sich die Rechnung in der Excel-Datei
+    nachvollziehen lässt, und ob Kappa über KAPPA_SCHWELLE liegt."""
     k, p_o, p_e = kappa(vergleich)
     zeile = zeile + 1
     blatt.cell(row=zeile, column=1, value="Cohens Kappa für correctness (alle Antworten)").font = FETT
@@ -760,11 +831,13 @@ def blatt_kappa(blatt, zeile, vergleich):
     return zeile + 2
 
 
-def gegenueberstellung(blatt, zeile, vergleich, feld):
+def gegenueberstellung(blatt, zeile, vergleich, feld):  # [Excel + Rechnung] zählt die Paare selbst
     """Schreibt ab `zeile` die Gegenüberstellung für ein Feld (correctness oder supported) und gibt
     die nächste freie Zeile zurück. Zeilen = eigenes Urteil, Spalten = Bewerter, Zellen = Anzahl
     Antworten. Beispiel: Die Zelle in Zeile partial und Spalte correct zählt die Antworten, die
-    selbst mit partial und vom Bewerter mit correct bewertet wurden."""
+    selbst mit partial und vom Bewerter mit correct bewertet wurden.
+    Wofür: Zeigt, in welche Richtung eigenes Urteil und Bewerter abweichen, z. B. ob der
+    Bewerter öfter correct vergibt, wo selbst partial gewählt wurde."""
     werte = ERLAUBTE_WERTE[feld]
     zeile = zeile + 1
     blatt.cell(row=zeile, column=1, value=f"Gegenüberstellung {feld} (Anzahl Antworten)").font = FETT
@@ -790,9 +863,11 @@ def gegenueberstellung(blatt, zeile, vergleich, feld):
     return zeile + 2
 
 
-def blatt_uebersicht(mappe, vergleich, bloecke):
+def blatt_uebersicht(mappe, vergleich, bloecke):  # [Excel + Rechnung] zählt selbst
     """Blatt „Übersicht“: Übereinstimmung je Gruppe (gesamt, je Ansatz, je Fragetyp), darunter
-    Cohens Kappa für correctness und die Gegenüberstellung der Urteile für correctness und supported."""
+    Cohens Kappa für correctness und die Gegenüberstellung der Urteile für correctness und supported.
+    Wofür: Das Ergebnis der Stichprobe auf einen Blick. Übereinstimmung gesamt, je Ansatz und je
+    Fragetyp, darunter Kappa und die Gegenüberstellungen."""
     # Eine neue Excel-Datei hat schon ein leeres Blatt, das hier verwendet wird
     blatt = mappe.active
     blatt.title = "Übersicht"
@@ -831,8 +906,10 @@ def blatt_uebersicht(mappe, vergleich, bloecke):
         blatt.column_dimensions[buchstabe].width = breiten[buchstabe]
 
 
-def blatt_vergleich(mappe, vergleich, ordnername):
-    """Blatt „Vergleich“: eine Zeile je Antwort mit allen Angaben, Zeilen mit Abweichung farbig."""
+def blatt_vergleich(mappe, vergleich, ordnername):  # [Excel]
+    """Blatt „Vergleich“: eine Zeile je Antwort mit allen Angaben, Zeilen mit Abweichung farbig.
+    Wofür: Zum Nachsehen jeder Abweichung. Abweichende Zeilen sind farbig, Begründung des
+    Bewerters und eigene Bemerkung stehen in derselben Zeile."""
     blatt = mappe.create_sheet("Vergleich")
     kopfzeile(blatt, 1, SPALTEN_VERGLEICH)
     zeile_nr = 2
@@ -863,9 +940,11 @@ def blatt_vergleich(mappe, vergleich, ordnername):
     blatt.column_dimensions[spaltenbuchstabe(SPALTEN_VERGLEICH, "kontext")].width = 60
 
 
-def blatt_erklaerung(mappe, angaben):
+def blatt_erklaerung(mappe, angaben):  # [Excel]
     """Blatt „Erklärung“: Quelldateien und Angaben zur Auswahl (Paare aus Beschriftung und Wert),
-    danach je Blatt Beschreibung und Bedeutung der Spalten (aus ERKLAERUNG)."""
+    danach je Blatt Beschreibung und Bedeutung der Spalten (aus ERKLAERUNG).
+    Wofür: Damit die Vergleichsdatei auch ohne diesen Code verständlich ist. Die Angaben zeigen,
+    aus welcher Prüfliste und welchem Lauf sie stammt."""
     blatt = mappe.create_sheet("Erklärung")
     blatt.cell(row=1, column=1, value="Erklärung der Blätter und Spalten").font = TITEL
     # Je Angabe eine Zeile ab Zeile 2: Beschriftung in Spalte A, Wert in Spalte B
@@ -891,9 +970,11 @@ def blatt_erklaerung(mappe, angaben):
     blatt.column_dimensions["B"].width = 100
 
 
-def zeige_uebereinstimmung(vergleich, gruppen, datei):
+def zeige_uebereinstimmung(vergleich, gruppen, datei):  # [Terminal + Rechnung]
     """Kurzfassung im Terminal: je Gruppe Anzahl und Anteil gleicher Urteile für correctness und
-    supported, Cohens Kappa für correctness, danach jede Antwort mit einer Abweichung."""
+    supported, Cohens Kappa für correctness, danach jede Antwort mit einer Abweichung.
+    Wofür: Zeigt nach dem Auswerten sofort Kappa, ob er über der Schwelle liegt, und jede
+    Abweichung, ohne dass die Excel-Datei geöffnet werden muss."""
     print(f"Übereinstimmung mit dem Bewerter ({len(vergleich)} Antworten):\n")
     print(f"  {'Gruppe':16}{'correctness':>20}{'supported':>20}")
     # Die Angaben nach dem Doppelpunkt legen Breite und Format fest (> rechtsbündig, < linksbündig,
@@ -931,8 +1012,10 @@ def zeige_uebereinstimmung(vergleich, gruppen, datei):
     print(f"\nGespeichert in {datei.relative_to(E.PROJEKT)}")
 
 
-def werte_aus(experiment_pfad):
-    """Schritt 2 der Stichprobe: vergleicht die eigenen Urteile aus der Prüfliste mit denen des Bewerters."""
+def werte_aus(experiment_pfad):  # [Ablauf + Excel] schreibt am Ende die Vergleichsdatei
+    """Schritt 2 der Stichprobe: vergleicht die eigenen Urteile aus der Prüfliste mit denen des Bewerters.
+    Wofür: Schritt 2 der Stichprobe, aufgerufen mit --auswerten, nachdem die Prüfliste
+    ausgefüllt ist."""
     pfade = dateien(experiment_pfad)
     # Prüfliste und Auswahl müssen vorhanden sein
     for art in ["pruefliste", "auswahl"]:

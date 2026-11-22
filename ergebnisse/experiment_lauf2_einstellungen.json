@@ -1,0 +1,23 @@
+{
+  "erstellt_am": "2026-11-22T11:22:21",
+  "skript": "07_experiment.py",
+  "fragenkatalog": "fragenkatalog.csv",
+  "antwortmodell": "gpt-6.1-sol",
+  "modell_parameter": {
+    "reasoning_effort": "medium"
+  },
+  "embedding_modell": "text-embedding-3-small",
+  "vektorindex": "chunk_embeddings",
+  "top_k": 5,
+  "max_kontext_zeichen": 400000,
+  "anweisung_mit_kontext": "Answer the user question using only the provided context. Do not use your own knowledge. If the context does not contain the information needed to answer the question, reply exactly: \"The provided data does not contain this information.\" State which part of the context your answer is based on.",
+  "anweisung_ohne_kontext": "Answer the user question as precisely as possible from your own knowledge. If you do not know the answer, reply exactly: \"I do not know.\"",
+  "retrieval_query": "\nMATCH (node)-[:PART_OF]->(c:Company)\nWITH c, max(score) AS best_score,\n     collect({chunk_id: node.id, section: node.section, text: node.text, score: round(score, 3)}) AS chunks\nMATCH (am:AssetManager)-[o:OWNS]->(c)\nWITH c, best_score, chunks, am, o ORDER BY am.name\nWITH c, best_score, chunks,\n     collect({asset_manager: am.name, value_usd: toInteger(o.value), shares: o.shares,\n              report_date: toString(o.reportDate)}) AS holdings\nORDER BY best_score DESC\nRETURN c.name AS company, c.ticker AS ticker, chunks, holdings\n",
+  "schema_text2cypher": "Node properties:\nAssetManager {cik: STRING, name: STRING}\nCompany {ticker: STRING, name: STRING, filing: STRING}\nChunk {source: STRING, id: STRING, embedding: LIST, nr: INTEGER, section: STRING, text: STRING}\nRelationship properties:\nOWNS {cusip: STRING, value: FLOAT, shares: INTEGER, status: STRING, reportDate: DATE, source: STRING}\nThe relationships:\n(:AssetManager)-[:OWNS]->(:Company)\n(:Chunk)-[:PART_OF]->(:Company)",
+  "pakete": {
+    "neo4j-graphrag": "1.22.0",
+    "neo4j": "6.4.1",
+    "openai": "3.42.0"
+  },
+  "neo4j_version": "2026.10.1"
+}
