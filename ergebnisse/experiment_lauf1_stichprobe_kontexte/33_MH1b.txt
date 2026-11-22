@@ -1,0 +1,36 @@
+Nr. 33, Frage MH1b
+
+Frage:
+Which asset managers held APPLE INC positions worth more than USD 40 billion and AMAZON positions worth more than USD 15 billion as of September 30, 2023?
+
+Antwort:
+The asset managers meeting both thresholds were:
+
+| Asset manager | APPLE INC position | AMAZON position |
+|---|---:|---:|
+| BlackRock Inc. | USD 177 billion | USD 78 billion |
+| FMR LLC | USD 51.1 billion | USD 38.4 billion |
+| GEODE CAPITAL MANAGEMENT, LLC | USD 50.6 billion | USD 22.3 billion |
+| STATE STREET CORP | USD 97.5 billion | USD 42.3 billion |
+
+Based on the `applePositionUSD` and `amazonPositionUSD` fields in all four provided records. The records do not specify an as-of date.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (manager:AssetManager)-[applePosition:OWNS]->(apple:Company),
+      (manager)-[amazonPosition:OWNS]->(amazon:Company)
+WHERE toUpper(apple.name) = 'APPLE INC'
+  AND toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND applePosition.reportDate = date('2023-09-30')
+  AND amazonPosition.reportDate = date('2023-09-30')
+  AND applePosition.value > 40000000000
+  AND amazonPosition.value > 15000000000
+RETURN DISTINCT manager.name AS assetManager,
+       manager.cik AS cik,
+       applePosition.value AS applePositionUSD,
+       amazonPosition.value AS amazonPositionUSD;
+
+Kontext (472 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record assetManager='BlackRock Inc.' cik='1364742' applePositionUSD=177000000000.0 amazonPositionUSD=78000000000.0>
+<Record assetManager='FMR LLC' cik='315066' applePositionUSD=51100000000.0 amazonPositionUSD=38400000000.0>
+<Record assetManager='GEODE CAPITAL MANAGEMENT, LLC' cik='1214717' applePositionUSD=50600000000.0 amazonPositionUSD=22300000000.0>
+<Record assetManager='STATE STREET CORP' cik='93751' applePositionUSD=97500000000.0 amazonPositionUSD=42300000000.0>

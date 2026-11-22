@@ -16,7 +16,9 @@ Schritt 1, Prüfliste erstellen (Aufruf ohne --auswerten):
 Schritt 2, auswerten (Aufruf mit --auswerten, nach dem Ausfüllen):
   Jedes eigene Urteil wird dem Urteil des Bewerters gegenübergestellt. Ergebnis ist eine zweite
   Excel-Datei mit der Übereinstimmung in Prozent, Cohens Kappa für correctness (mit dem
-  Schwellenwert KAPPA_SCHWELLE aus einstellungen.py) und allen Angaben je Antwort.
+  Schwellenwert KAPPA_SCHWELLE aus einstellungen.py) und allen Angaben je Antwort. Für supported
+  steht die Übereinstimmung zusätzlich ohne die Antworten, die beide Seiten mit no_answer
+  bewertet haben (bei no_answer ist supported per Festlegung immer yes).
 
 Dateien neben der Experimentdatei, z. B. für ergebnisse/experiment_lauf1.csv:
   experiment_lauf1_stichprobe_pruefliste.xlsx   Prüfliste zum Ausfüllen
@@ -42,7 +44,8 @@ Ablauf von werte_aus() (Schritt 2 der Stichprobe):
              zusammenführen und vergleichen
   Schritt 3  Vergleichsdatei (Excel) mit den Blättern Übersicht,   blatt_uebersicht(), kappa(),
              Vergleich und Erklärung schreiben                     gegenueberstellung(), blatt_vergleich(),
-                                                                   blatt_erklaerung()
+                                                                   blatt_erklaerung(),
+                                                                   ohne_beidseitige_ablehnung()
   Kurzfassung im Terminal                                          zeige_uebereinstimmung()
 """
 # Aufbau dieser Datei, von oben nach unten:
@@ -161,7 +164,9 @@ WERTE = [
 ERKLAERUNG = {
     "Übersicht": (
         "Oben: Anteil der Antworten, bei denen eigenes Urteil und Urteil des Bewerters gleich sind, gesamt, je Ansatz "
-        "und je Fragetyp. Darunter Cohens Kappa für correctness über alle Antworten. Danach die Gegenüberstellung: "
+        "und je Fragetyp. Direkt darunter zusätzlich die Übereinstimmung bei supported ohne die Antworten, die beide "
+        "Seiten mit no_answer bewertet haben. Darunter Cohens Kappa für correctness über alle Antworten. Danach die "
+        "Gegenüberstellung: "
         "Zeilen = eigenes Urteil, Spalten = Bewerter. Auf der grünen Diagonalen stimmen beide überein, alle anderen "
         "Felder sind Abweichungen.",
         [("Anzahl Antworten", "Zahl der Antworten in der Gruppe."),
@@ -176,7 +181,11 @@ ERKLAERUNG = {
                           "als durch Zufall zu erwarten wäre. Nicht berechenbar, wenn beide Seiten nur einen "
                           "einzigen Wert vergeben haben (p_e = 1)."),
          ("Kappa über Schwelle", "ja, wenn Kappa über KAPPA_SCHWELLE aus einstellungen.py liegt. Dann gelten die "
-                                 "Urteile des Bewerters als zuverlässig.")]),
+                                 "Urteile des Bewerters als zuverlässig."),
+         ("supported ohne beidseitig no_answer", "Übereinstimmung bei supported ohne die Antworten, bei denen "
+                                                "eigenes Urteil und Bewerter beide no_answer sind. Dort ist "
+                                                "supported per Festlegung immer yes und stimmt ohne Prüfung "
+                                                "überein.")]),
     "Vergleich": (
         "Eine Zeile je Antwort der Stichprobe. Zeilen mit mindestens einer Abweichung sind farbig hinterlegt. Mit den "
         "Pfeilen in der Kopfzeile lässt sich filtern, z. B. correctness_gleich = nein.",
@@ -769,6 +778,18 @@ def fuehre_zusammen(auswahl, eintragungen, antworten, experiment_name):
     return vergleich
 
 
+def ohne_beidseitige_ablehnung(vergleich):
+    """Die Antworten ohne die, bei denen eigenes Urteil und Urteil des Bewerters beide no_answer sind.
+    Wofür: Bei no_answer ist supported für beide Seiten per Festlegung yes. Diese Antworten stimmen
+    bei supported deshalb ohne Prüfung überein. Ohne sie zeigt die Übereinstimmung bei supported,
+    wie gut beide Seiten übereinstimmen, wenn wirklich etwas zu prüfen war."""
+    # Beide Vergleiche ergeben je Antwort True oder False, & verbindet sie mit "und".
+    # ~ kehrt das Ergebnis um: Behalten werden alle Antworten, bei denen nicht beide no_answer sind.
+    beide_no_answer = ((vergleich["correctness_eigen"] == "no_answer")
+                       & (vergleich["correctness_bewerter"] == "no_answer"))
+    return vergleich[~beide_no_answer]
+
+
 def kappa(vergleich):
     """Cohens Kappa für correctness: Übereinstimmung zwischen eigenem Urteil und Bewerter,
     bereinigt um die Übereinstimmung, die schon durch Zufall zu erwarten wäre.
@@ -895,6 +916,20 @@ def blatt_uebersicht(mappe, vergleich, bloecke):  # [Excel + Rechnung] zählt se
                     zelle.font = FETT
             zeile = zeile + 1
         zeile = zeile + 1   # Leerzeile nach jedem Block
+    # Darunter supported ohne die Antworten, die beide Seiten mit no_answer bewertet haben.
+    # Die Werte stehen in den Spalten E und F, also unter „supported gleich“ und „in %“.
+    mit_inhalt = ohne_beidseitige_ablehnung(vergleich)
+    blatt.cell(row=zeile, column=1,
+               value="supported ohne Antworten, die beide Seiten mit no_answer bewertet haben").font = FETT
+    zeile = zeile + 1
+    if mit_inhalt.empty:
+        schreibe(blatt, zeile, ["keine Antworten übrig"])
+    else:
+        gleich = int((mit_inhalt["supported_gleich"] == "ja").sum())   # sum() zählt die True-Werte
+        zellen = schreibe(blatt, zeile, ["Gesamt ohne beidseitig no_answer", len(mit_inhalt), None, None,
+                                         gleich, gleich / len(mit_inhalt)])
+        zellen[5].number_format = PROZENT
+    zeile = zeile + 2
     # Darunter Cohens Kappa für correctness, über alle Antworten der Stichprobe
     zeile = blatt_kappa(blatt, zeile, vergleich)
     # Darunter je Feld die Gegenüberstellung der Urteile
@@ -985,6 +1020,12 @@ def zeige_uebereinstimmung(vergleich, gruppen, datei):  # [Terminal + Rechnung]
             gleich = int((teil[f"{feld}_gleich"] == "ja").sum())
             ausgabe = ausgabe + f"{gleich:>8} von {len(teil):<3}{gleich / len(teil):5.0%}"
         print(ausgabe)
+    # Dazu supported ohne die Antworten, die beide Seiten mit no_answer bewertet haben
+    mit_inhalt = ohne_beidseitige_ablehnung(vergleich)
+    if not mit_inhalt.empty:
+        gleich = int((mit_inhalt["supported_gleich"] == "ja").sum())
+        print(f"\nsupported ohne die {len(vergleich) - len(mit_inhalt)} Antworten, die beide Seiten mit "
+              f"no_answer bewertet haben: {gleich} von {len(mit_inhalt)} ({gleich / len(mit_inhalt):.0%})")
     # Cohens Kappa für correctness über alle Antworten, mit dem Schwellenwert aus einstellungen.py.
     # replace(".", ",") schreibt die Zahlen mit Dezimalkomma, z. B. 0,72 statt 0.72.
     k, p_o, p_e = kappa(vergleich)

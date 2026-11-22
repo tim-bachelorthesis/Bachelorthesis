@@ -1,0 +1,16 @@
+Nr. 6, Frage AG4c
+
+Frage:
+What was the total value in US dollars of the holdings of WELLINGTON MANAGEMENT GROUP LLP in APPLE INC, AMAZON and PAYPAL HLDGS INC combined as of September 30, 2023?
+
+Antwort:
+The provided data does not contain this information.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager {name: 'WELLINGTON MANAGEMENT GROUP LLP'})-[o:OWNS]->(c:Company)
+WHERE c.ticker IN ['AAPL', 'AMZN', 'PYPL']
+  AND o.reportDate = date('2023-09-30')
+RETURN sum(o.value) AS totalValueUSD
+
+Kontext (36 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record totalValueUSD=20994349004.0>

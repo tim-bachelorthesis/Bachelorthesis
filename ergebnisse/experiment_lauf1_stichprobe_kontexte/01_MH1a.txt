@@ -1,0 +1,20 @@
+Nr. 1, Frage MH1a
+
+Frage:
+Which asset managers held PG&E CORP positions worth more than USD 1 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?
+
+Antwort:
+The provided data does not contain this information.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[pge:OWNS]->(:Company {name: 'PG&E CORP'}),
+      (am)-[paypal:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE pge.reportDate = date('2023-09-30')
+  AND pge.value > 1000000000
+  AND paypal.reportDate = date('2023-09-30')
+  AND paypal.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;
+
+Kontext (106 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='STATE STREET CORP' cik='93751'>

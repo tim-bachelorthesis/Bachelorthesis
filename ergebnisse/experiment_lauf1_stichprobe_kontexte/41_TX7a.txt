@@ -1,0 +1,18 @@
+Nr. 41, Frage TX7a
+
+Frage:
+What impact of a decline in equity prices does MICROSOFT CORP estimate in its annual report?
+
+Antwort:
+Based on the **Equity** row in the sensitivity analysis table in **Item 7A, “Quantitative and Qualitative Disclosures About Market Risk,”** Microsoft estimates that a **10% decrease in equity market prices would reduce earnings by $705 million** as of June 30, 2023.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (chunk:Chunk)-[:PART_OF]->(company:Company)
+WHERE toUpper(company.name) = 'MICROSOFT CORP'
+  AND toLower(chunk.text) CONTAINS 'equity'
+  AND (toLower(chunk.text) CONTAINS 'declin' OR toLower(chunk.text) CONTAINS 'decreas')
+  AND (toLower(chunk.text) CONTAINS 'price' OR toLower(chunk.text) CONTAINS 'fair value')
+RETURN chunk.text AS text, chunk.section AS section, chunk.source AS source;
+
+Kontext (1.005 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record text='We manage credit exposures relative to broad-based indices to facilitate portfolio diversification. Equity Securities held in our equity investments portfolio are subject to price risk. SENSITIVITY ANALYSIS The following table sets forth the potential loss in future earnings or fair values, including associated derivatives, resulting from hypothetical changes in relevant market rates or prices: (In millions) Risk Categories Hypothetical Change June 30, 2023 Impact Foreign currency - Revenue 10% decrease in foreign exchange rates $ (8,122 ) Earnings Foreign currency - Investments 10% decrease in foreign exchange rates (29 ) Fair Value Interest rate 100 basis point increase in U.S. treasury interest rates (1,832 ) Fair Value Credit 100 basis point increase in credit spreads (354 ) Fair Value Equity 10% decrease in equity market prices (705 ) Earnings 57 PART II Item 8' section='Item 7A Quantitative and Qualitative Disclosures About Market Risk' source='0000950170-23-035122.pdf'>

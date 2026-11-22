@@ -1,0 +1,17 @@
+Nr. 44, Frage FA3d
+
+Frage:
+Which asset manager held exactly 41,721,529 shares of AMAZON as of September 30, 2023?
+
+Antwort:
+The provided data does not contain this information.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE (toUpper(c.name) CONTAINS 'AMAZON' OR c.ticker = 'AMZN')
+  AND o.shares = 41721529
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+
+Kontext (44 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record assetManager='AMUNDI' cik='1330387'>

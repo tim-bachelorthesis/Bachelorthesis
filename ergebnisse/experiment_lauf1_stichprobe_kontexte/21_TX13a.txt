@@ -1,0 +1,21 @@
+Nr. 21, Frage TX13a
+
+Frage:
+What value-at-risk does PG&E CORP report in its annual report?
+
+Antwort:
+PG&E CORP reported value-at-risk of approximately **$3 million as of December 31, 2022**, and **$5 million as of December 31, 2021**.
+
+Source: Item 7, “Management’s Discussion and Analysis,” which states the Utility’s value-at-risk for those dates.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (chunk:Chunk)-[:PART_OF]->(company:Company)
+WHERE toUpper(company.name) CONTAINS 'PG&E'
+  AND (
+    toLower(chunk.text) CONTAINS 'value-at-risk'
+    OR toLower(chunk.text) CONTAINS 'value at risk'
+  )
+RETURN company.name AS company, chunk.text AS reportText, chunk.section AS section, chunk.source AS source;
+
+Kontext (1.422 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record company='PG&E CORP' reportText="As long as the Utility can conclude that it is probable that its reasonably incurred wholesale electricity procurement costs and natural gas costs are recoverable, fluctuations in electricity and natural gas prices do not affect earnings. Such fluctuations, however, may impact cash flows. The Utility's natural gas transportation and storage costs for core customers are also fully recoverable through a ratemaking mechanism. The Utility's current authorized revenue requirement for natural gas transportation and storage service to non-core customers is not balancing account protected. The Utility recovers these costs in its GRC through fixed reservation charges and volumetric charges from long-term contracts, resulting in price and volumetric risk. The Utility uses value-at-risk to measure its shareholders' exposure to these risks. The Utility's value-at-risk was approximately $3 million and $5 million at December 31, 2022 and 2021, respectively. See Note 11 of the Notes to the Consolidated Financial Statements in Item 8 for further discussion of price risk management activities. Interest Rate Risk Interest rate risk sensitivity analysis is used to measure interest rate risk by computing estimated changes in cash flows as a result of assumed changes in market interest rates." section="Item 7 Management's Discussion and Analysis" source='0001004980-23-000029.pdf'>

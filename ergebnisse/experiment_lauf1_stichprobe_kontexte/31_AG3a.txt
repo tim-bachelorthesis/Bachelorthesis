@@ -1,0 +1,24 @@
+Nr. 31, Frage AG3a
+
+Frage:
+Which three asset managers held the largest AMAZON positions by value as of September 30, 2023? List them from largest to smallest.
+
+Antwort:
+Based on the context’s `assetManager` and `positionValue` records, the ranking from largest to smallest is:
+
+1. **BlackRock Inc.** — $78 billion
+2. **STATE STREET CORP** — $42.3 billion
+3. **FMR LLC** — $38.4 billion
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (manager:AssetManager)-[holding:OWNS]->(company:Company)
+WHERE toUpper(company.name) CONTAINS 'AMAZON'
+  AND holding.reportDate = date('2023-09-30')
+RETURN manager.name AS assetManager, holding.value AS positionValue
+ORDER BY positionValue DESC
+LIMIT 3
+
+Kontext (196 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record assetManager='BlackRock Inc.' positionValue=78000000000.0>
+<Record assetManager='STATE STREET CORP' positionValue=42300000000.0>
+<Record assetManager='FMR LLC' positionValue=38400000000.0>

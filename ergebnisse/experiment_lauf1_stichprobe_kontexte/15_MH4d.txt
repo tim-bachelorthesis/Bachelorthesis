@@ -1,0 +1,31 @@
+Nr. 15, Frage MH4d
+
+Frage:
+Which asset managers held shares of both NVIDIA CORPORATION and AMAZON and had a higher position value in NVIDIA CORPORATION than in AMAZON as of September 30, 2023?
+
+Antwort:
+The asset managers were:
+
+- **AMUNDI** — NVIDIA: $5.73 billion; Amazon: $5.42 billion.
+- **BlackRock Inc.** — NVIDIA: $78.2 billion; Amazon: $78.0 billion.
+- **Capital World Investors** — NVIDIA: $4.35 billion; Amazon: $1.37 billion.
+- **FMR LLC** — NVIDIA: $56.1 billion; Amazon: $38.4 billion.
+
+Based on the `nvidiaPositionValue` and `amazonPositionValue` fields in the four provided records. The records do not independently specify the September 30, 2023 date.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[nv:OWNS]->(nvidia:Company {name: 'NVIDIA CORPORATION'}),
+      (am)-[az:OWNS]->(amazon:Company {name: 'AMAZON'})
+WHERE nv.reportDate = date('2023-09-30')
+  AND az.reportDate = date('2023-09-30')
+  AND nv.shares > 0
+  AND az.shares > 0
+  AND nv.value > az.value
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik,
+       nv.value AS nvidiaPositionValue, az.value AS amazonPositionValue
+
+Kontext (472 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record assetManager='AMUNDI' cik='1330387' nvidiaPositionValue=5730000000.0 amazonPositionValue=5420000000.0>
+<Record assetManager='BlackRock Inc.' cik='1364742' nvidiaPositionValue=78200000000.0 amazonPositionValue=78000000000.0>
+<Record assetManager='Capital World Investors' cik='1422849' nvidiaPositionValue=4350000000.0 amazonPositionValue=1370000000.0>
+<Record assetManager='FMR LLC' cik='315066' nvidiaPositionValue=56100000000.0 amazonPositionValue=38400000000.0>

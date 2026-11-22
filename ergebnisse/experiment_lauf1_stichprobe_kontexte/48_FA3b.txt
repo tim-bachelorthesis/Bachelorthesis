@@ -1,0 +1,17 @@
+Nr. 48, Frage FA3b
+
+Frage:
+Which asset manager held exactly 5,084,980 shares of NVIDIA CORPORATION as of September 30, 2023?
+
+Antwort:
+WELLS FARGO & COMPANY/MN, based on the context’s `assetManager` attribute.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE c.name = 'NVIDIA CORPORATION'
+  AND o.shares = 5084980
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager;
+
+Kontext (48 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record assetManager='WELLS FARGO & COMPANY/MN'>

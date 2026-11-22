@@ -1,0 +1,21 @@
+Nr. 16, Frage MH3b
+
+Frage:
+How many shares of PG&E CORP did the asset manager with the second-largest MICROSOFT CORP position by value hold as of September 30, 2023?
+
+Antwort:
+The provided data does not contain this information.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[ms:OWNS]->(:Company {name: 'MICROSOFT CORP'})
+WHERE ms.reportDate = date('2023-09-30')
+WITH am, ms
+ORDER BY ms.value DESC
+SKIP 1
+LIMIT 1
+MATCH (am)-[pg:OWNS]->(:Company {name: 'PG&E CORP'})
+WHERE pg.reportDate = date('2023-09-30')
+RETURN pg.shares AS shares
+
+Kontext (25 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record shares=104108802>

@@ -1,0 +1,22 @@
+Nr. 18, Frage MH4e
+
+Frage:
+Which asset managers held shares of both PG&E CORP and PAYPAL HLDGS INC and had a higher position value in PG&E CORP than in PAYPAL HLDGS INC as of September 30, 2023?
+
+Antwort:
+The provided data does not contain this information.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[pge:OWNS]->(:Company {name: 'PG&E CORP'}),
+      (am)-[paypal:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE pge.reportDate = date('2023-09-30')
+  AND paypal.reportDate = date('2023-09-30')
+  AND pge.shares > 0
+  AND paypal.shares > 0
+  AND pge.value > paypal.value
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;
+
+Kontext (175 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record assetManager='AMERIPRISE FINANCIAL INC' cik='820027'>
+<Record assetManager='FMR LLC' cik='315066'>
+<Record assetManager='WELLINGTON MANAGEMENT GROUP LLP' cik='902219'>

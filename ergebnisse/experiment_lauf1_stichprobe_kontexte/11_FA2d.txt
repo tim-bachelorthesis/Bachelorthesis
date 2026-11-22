@@ -1,0 +1,17 @@
+Nr. 11, Frage FA2d
+
+Frage:
+What was the value in US dollars of the AMAZON shares held by Capital World Investors as of September 30, 2023?
+
+Antwort:
+The value was **US$1,370,000,000**, based on the context’s `valueInUSD=1370000000.0` record.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE toLower(am.name) = 'capital world investors'
+  AND c.ticker = 'AMZN'
+  AND o.reportDate = date('2023-09-30')
+RETURN o.value AS valueInUSD
+
+Kontext (32 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record valueInUSD=1370000000.0>

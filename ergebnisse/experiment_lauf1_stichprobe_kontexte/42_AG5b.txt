@@ -1,0 +1,20 @@
+Nr. 42, Frage AG5b
+
+Frage:
+What percentage of the total value of all NVIDIA CORPORATION holdings in the dataset did FMR LLC hold as of September 30, 2023? Round to two decimal places.
+
+Antwort:
+FMR LLC held **21.06%**, based on the context’s `Record percentage=21.06`.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (manager:AssetManager)-[holding:OWNS]->(:Company {name: 'NVIDIA CORPORATION'})
+WHERE holding.reportDate = date('2023-09-30')
+WITH sum(holding.value) AS totalValue,
+     sum(CASE WHEN manager.name = 'FMR LLC' THEN holding.value ELSE 0.0 END) AS fmrValue
+RETURN CASE
+         WHEN totalValue = 0 THEN null
+         ELSE round(100.0 * fmrValue / totalValue, 2)
+       END AS percentage;
+
+Kontext (25 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record percentage=21.06>

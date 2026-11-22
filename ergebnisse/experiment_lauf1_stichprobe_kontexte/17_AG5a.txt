@@ -1,0 +1,20 @@
+Nr. 17, Frage AG5a
+
+Frage:
+What percentage of the total value of all APPLE INC holdings in the dataset did STATE STREET CORP hold as of September 30, 2023? Round to two decimal places.
+
+Antwort:
+14.14%, based on the context’s `Record percentage=14.14`.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (manager:AssetManager)-[holding:OWNS]->(company:Company {name: 'APPLE INC'})
+WHERE holding.reportDate = date('2023-09-30')
+WITH sum(holding.value) AS totalValue,
+     sum(CASE WHEN manager.name = 'STATE STREET CORP' THEN holding.value ELSE 0 END) AS stateStreetValue
+RETURN CASE
+         WHEN totalValue = 0 THEN null
+         ELSE round(100.0 * stateStreetValue / totalValue, 2)
+       END AS percentage
+
+Kontext (25 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record percentage=14.14>

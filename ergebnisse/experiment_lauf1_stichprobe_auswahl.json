@@ -1,0 +1,362 @@
+{
+  "erstellt_am": "2026-11-22T17:38:50",
+  "skript": "11_stichprobe.py",
+  "experimentdatei": "experiment_lauf1.csv",
+  "bewertungsdatei": "experiment_lauf1_bewertung.csv",
+  "fragenkatalog": "fragenkatalog.csv",
+  "lauf": 1,
+  "ansaetze": [
+    "graphrag",
+    "text2cypher"
+  ],
+  "anzahl_je_gruppe": 6,
+  "startwert": 2026,
+  "kandidaten_je_gruppe": {
+    "Fakt / GraphRAG": 12,
+    "Fakt / Text-to-Cypher": 12,
+    "Aggregation / GraphRAG": 20,
+    "Aggregation / Text-to-Cypher": 20,
+    "Multi-Hop / GraphRAG": 20,
+    "Multi-Hop / Text-to-Cypher": 20,
+    "Text / GraphRAG": 20,
+    "Text / Text-to-Cypher": 20
+  },
+  "antworten": [
+    {
+      "nr": 1,
+      "frage_id": "MH1a",
+      "typ": "Multi-Hop",
+      "variante": "text2cypher",
+      "kontextdatei": "01_MH1a.txt"
+    },
+    {
+      "nr": 2,
+      "frage_id": "TX14a",
+      "typ": "Text",
+      "variante": "text2cypher",
+      "kontextdatei": "02_TX14a.txt"
+    },
+    {
+      "nr": 3,
+      "frage_id": "MH4e",
+      "typ": "Multi-Hop",
+      "variante": "graphrag",
+      "kontextdatei": "03_MH4e.txt"
+    },
+    {
+      "nr": 4,
+      "frage_id": "AG3d",
+      "typ": "Aggregation",
+      "variante": "graphrag",
+      "kontextdatei": "04_AG3d.txt"
+    },
+    {
+      "nr": 5,
+      "frage_id": "AG3b",
+      "typ": "Aggregation",
+      "variante": "graphrag",
+      "kontextdatei": "05_AG3b.txt"
+    },
+    {
+      "nr": 6,
+      "frage_id": "AG4c",
+      "typ": "Aggregation",
+      "variante": "text2cypher",
+      "kontextdatei": "06_AG4c.txt"
+    },
+    {
+      "nr": 7,
+      "frage_id": "AG5d",
+      "typ": "Aggregation",
+      "variante": "text2cypher",
+      "kontextdatei": "07_AG5d.txt"
+    },
+    {
+      "nr": 8,
+      "frage_id": "AG5a",
+      "typ": "Aggregation",
+      "variante": "graphrag",
+      "kontextdatei": "08_AG5a.txt"
+    },
+    {
+      "nr": 9,
+      "frage_id": "AG4b",
+      "typ": "Aggregation",
+      "variante": "graphrag",
+      "kontextdatei": "09_AG4b.txt"
+    },
+    {
+      "nr": 10,
+      "frage_id": "MH2b",
+      "typ": "Multi-Hop",
+      "variante": "graphrag",
+      "kontextdatei": "10_MH2b.txt"
+    },
+    {
+      "nr": 11,
+      "frage_id": "FA2d",
+      "typ": "Fakt",
+      "variante": "text2cypher",
+      "kontextdatei": "11_FA2d.txt"
+    },
+    {
+      "nr": 12,
+      "frage_id": "FA3b",
+      "typ": "Fakt",
+      "variante": "graphrag",
+      "kontextdatei": "12_FA3b.txt"
+    },
+    {
+      "nr": 13,
+      "frage_id": "MH3e",
+      "typ": "Multi-Hop",
+      "variante": "graphrag",
+      "kontextdatei": "13_MH3e.txt"
+    },
+    {
+      "nr": 14,
+      "frage_id": "AG1d",
+      "typ": "Aggregation",
+      "variante": "graphrag",
+      "kontextdatei": "14_AG1d.txt"
+    },
+    {
+      "nr": 15,
+      "frage_id": "MH4d",
+      "typ": "Multi-Hop",
+      "variante": "text2cypher",
+      "kontextdatei": "15_MH4d.txt"
+    },
+    {
+      "nr": 16,
+      "frage_id": "MH3b",
+      "typ": "Multi-Hop",
+      "variante": "text2cypher",
+      "kontextdatei": "16_MH3b.txt"
+    },
+    {
+      "nr": 17,
+      "frage_id": "AG5a",
+      "typ": "Aggregation",
+      "variante": "text2cypher",
+      "kontextdatei": "17_AG5a.txt"
+    },
+    {
+      "nr": 18,
+      "frage_id": "MH4e",
+      "typ": "Multi-Hop",
+      "variante": "text2cypher",
+      "kontextdatei": "18_MH4e.txt"
+    },
+    {
+      "nr": 19,
+      "frage_id": "TX15a",
+      "typ": "Text",
+      "variante": "graphrag",
+      "kontextdatei": "19_TX15a.txt"
+    },
+    {
+      "nr": 20,
+      "frage_id": "FA1d",
+      "typ": "Fakt",
+      "variante": "graphrag",
+      "kontextdatei": "20_FA1d.txt"
+    },
+    {
+      "nr": 21,
+      "frage_id": "TX13a",
+      "typ": "Text",
+      "variante": "text2cypher",
+      "kontextdatei": "21_TX13a.txt"
+    },
+    {
+      "nr": 22,
+      "frage_id": "TX9a",
+      "typ": "Text",
+      "variante": "text2cypher",
+      "kontextdatei": "22_TX9a.txt"
+    },
+    {
+      "nr": 23,
+      "frage_id": "FA2b",
+      "typ": "Fakt",
+      "variante": "graphrag",
+      "kontextdatei": "23_FA2b.txt"
+    },
+    {
+      "nr": 24,
+      "frage_id": "MH3b",
+      "typ": "Multi-Hop",
+      "variante": "graphrag",
+      "kontextdatei": "24_MH3b.txt"
+    },
+    {
+      "nr": 25,
+      "frage_id": "TX15a",
+      "typ": "Text",
+      "variante": "text2cypher",
+      "kontextdatei": "25_TX15a.txt"
+    },
+    {
+      "nr": 26,
+      "frage_id": "TX3d",
+      "typ": "Text",
+      "variante": "graphrag",
+      "kontextdatei": "26_TX3d.txt"
+    },
+    {
+      "nr": 27,
+      "frage_id": "MH3a",
+      "typ": "Multi-Hop",
+      "variante": "text2cypher",
+      "kontextdatei": "27_MH3a.txt"
+    },
+    {
+      "nr": 28,
+      "frage_id": "TX6c",
+      "typ": "Text",
+      "variante": "text2cypher",
+      "kontextdatei": "28_TX6c.txt"
+    },
+    {
+      "nr": 29,
+      "frage_id": "AG5d",
+      "typ": "Aggregation",
+      "variante": "graphrag",
+      "kontextdatei": "29_AG5d.txt"
+    },
+    {
+      "nr": 30,
+      "frage_id": "FA3a",
+      "typ": "Fakt",
+      "variante": "graphrag",
+      "kontextdatei": "30_FA3a.txt"
+    },
+    {
+      "nr": 31,
+      "frage_id": "AG3a",
+      "typ": "Aggregation",
+      "variante": "text2cypher",
+      "kontextdatei": "31_AG3a.txt"
+    },
+    {
+      "nr": 32,
+      "frage_id": "MH4d",
+      "typ": "Multi-Hop",
+      "variante": "graphrag",
+      "kontextdatei": "32_MH4d.txt"
+    },
+    {
+      "nr": 33,
+      "frage_id": "MH1b",
+      "typ": "Multi-Hop",
+      "variante": "text2cypher",
+      "kontextdatei": "33_MH1b.txt"
+    },
+    {
+      "nr": 34,
+      "frage_id": "FA1a",
+      "typ": "Fakt",
+      "variante": "graphrag",
+      "kontextdatei": "34_FA1a.txt"
+    },
+    {
+      "nr": 35,
+      "frage_id": "AG3c",
+      "typ": "Aggregation",
+      "variante": "text2cypher",
+      "kontextdatei": "35_AG3c.txt"
+    },
+    {
+      "nr": 36,
+      "frage_id": "TX12a",
+      "typ": "Text",
+      "variante": "graphrag",
+      "kontextdatei": "36_TX12a.txt"
+    },
+    {
+      "nr": 37,
+      "frage_id": "FA1c",
+      "typ": "Fakt",
+      "variante": "graphrag",
+      "kontextdatei": "37_FA1c.txt"
+    },
+    {
+      "nr": 38,
+      "frage_id": "TX10a",
+      "typ": "Text",
+      "variante": "graphrag",
+      "kontextdatei": "38_TX10a.txt"
+    },
+    {
+      "nr": 39,
+      "frage_id": "MH3d",
+      "typ": "Multi-Hop",
+      "variante": "graphrag",
+      "kontextdatei": "39_MH3d.txt"
+    },
+    {
+      "nr": 40,
+      "frage_id": "FA2c",
+      "typ": "Fakt",
+      "variante": "text2cypher",
+      "kontextdatei": "40_FA2c.txt"
+    },
+    {
+      "nr": 41,
+      "frage_id": "TX7a",
+      "typ": "Text",
+      "variante": "text2cypher",
+      "kontextdatei": "41_TX7a.txt"
+    },
+    {
+      "nr": 42,
+      "frage_id": "AG5b",
+      "typ": "Aggregation",
+      "variante": "text2cypher",
+      "kontextdatei": "42_AG5b.txt"
+    },
+    {
+      "nr": 43,
+      "frage_id": "FA3c",
+      "typ": "Fakt",
+      "variante": "text2cypher",
+      "kontextdatei": "43_FA3c.txt"
+    },
+    {
+      "nr": 44,
+      "frage_id": "FA3d",
+      "typ": "Fakt",
+      "variante": "text2cypher",
+      "kontextdatei": "44_FA3d.txt"
+    },
+    {
+      "nr": 45,
+      "frage_id": "TX3a",
+      "typ": "Text",
+      "variante": "graphrag",
+      "kontextdatei": "45_TX3a.txt"
+    },
+    {
+      "nr": 46,
+      "frage_id": "TX6a",
+      "typ": "Text",
+      "variante": "graphrag",
+      "kontextdatei": "46_TX6a.txt"
+    },
+    {
+      "nr": 47,
+      "frage_id": "FA1c",
+      "typ": "Fakt",
+      "variante": "text2cypher",
+      "kontextdatei": "47_FA1c.txt"
+    },
+    {
+      "nr": 48,
+      "frage_id": "FA3b",
+      "typ": "Fakt",
+      "variante": "text2cypher",
+      "kontextdatei": "48_FA3b.txt"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+Nr. 43, Frage FA3c
+
+Frage:
+Which asset manager held exactly 11,767,054 shares of PAYPAL HLDGS INC as of September 30, 2023?
+
+Antwort:
+The provided data does not contain this information.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE c.name = 'PAYPAL HLDGS INC'
+  AND o.shares = 11767054
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager;
+
+Kontext (43 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record assetManager='NORTHERN TRUST CORP'>

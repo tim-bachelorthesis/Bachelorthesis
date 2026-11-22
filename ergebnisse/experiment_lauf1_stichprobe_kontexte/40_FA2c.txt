@@ -1,0 +1,15 @@
+Nr. 40, Frage FA2c
+
+Frage:
+What was the value in US dollars of the PG&E CORP shares held by ALLIANCEBERNSTEIN L.P. as of September 30, 2023?
+
+Antwort:
+The value was **US$39,362,652**, based on the context’s `value_usd` field.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager {name: 'ALLIANCEBERNSTEIN L.P.'})-[o:OWNS]->(c:Company {name: 'PG&E CORP'})
+WHERE o.reportDate = date('2023-09-30')
+RETURN o.value AS value_usd
+
+Kontext (29 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record value_usd=39362652.0>

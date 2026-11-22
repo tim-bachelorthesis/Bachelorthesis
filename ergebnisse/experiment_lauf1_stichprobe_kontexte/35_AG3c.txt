@@ -1,0 +1,27 @@
+Nr. 35, Frage AG3c
+
+Frage:
+Which three asset managers held the largest PG&E CORP positions by value as of September 30, 2023? List them from largest to smallest.
+
+Antwort:
+Based on the provided records, the three asset managers ranked from largest to smallest position value were:
+
+1. **FMR LLC** — **$2.84 billion**
+2. **BlackRock Inc.** — **$2.61 billion**
+3. **STATE STREET CORP** — **$1.68 billion**
+
+The records do not specify the company or reporting date.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE toUpper(c.name) = 'PG&E CORP'
+  AND o.reportDate = date('2023-09-30')
+WITH am, SUM(o.value) AS positionValue
+RETURN am.name AS assetManager, positionValue
+ORDER BY positionValue DESC
+LIMIT 3
+
+Kontext (193 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record assetManager='FMR LLC' positionValue=2840000000.0>
+<Record assetManager='BlackRock Inc.' positionValue=2610000000.0>
+<Record assetManager='STATE STREET CORP' positionValue=1680000000.0>

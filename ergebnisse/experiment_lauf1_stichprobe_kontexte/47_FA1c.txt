@@ -1,0 +1,15 @@
+Nr. 47, Frage FA1c
+
+Frage:
+How many shares of NVIDIA CORPORATION did AMERIPRISE FINANCIAL INC hold as of September 30, 2023?
+
+Antwort:
+9,775,543 shares, based on the context’s `<Record shares=9775543>` entry.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (a:AssetManager {name: 'AMERIPRISE FINANCIAL INC'})-[o:OWNS]->(c:Company {name: 'NVIDIA CORPORATION'})
+WHERE o.reportDate = date('2023-09-30')
+RETURN sum(o.shares) AS shares;
+
+Kontext (23 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record shares=9775543>

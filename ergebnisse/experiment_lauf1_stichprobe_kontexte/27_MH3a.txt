@@ -1,0 +1,23 @@
+Nr. 27, Frage MH3a
+
+Frage:
+How many shares of PAYPAL HLDGS INC did the asset manager with the second-largest AMAZON position by value hold as of September 30, 2023?
+
+Antwort:
+43,975,005 shares, based on the context’s `<Record shares=43975005>`.
+
+Abfrage, deren Ergebnis der Kontext ist:
+MATCH (am:AssetManager)-[amazonPosition:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND amazonPosition.reportDate = date('2023-09-30')
+WITH am
+ORDER BY amazonPosition.value DESC
+SKIP 1
+LIMIT 1
+MATCH (am)-[paypalPosition:OWNS]->(paypal:Company)
+WHERE toUpper(paypal.name) = 'PAYPAL HLDGS INC'
+  AND paypalPosition.reportDate = date('2023-09-30')
+RETURN paypalPosition.shares AS shares
+
+Kontext (24 Zeichen), so wie ihn das Sprachmodell bekommen hat:
+<Record shares=43975005>
