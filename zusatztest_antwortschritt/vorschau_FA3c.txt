@@ -1,0 +1,53 @@
+===== Variante A (eigene Anweisung, nur Ergebniszeilen (wie in Lauf 1)), Frage FA3c
+--- Systemanweisung:
+Answer the user question using only the provided context. Do not use your own knowledge. If the context does not contain the information needed to answer the question, reply exactly: "The provided data does not contain this information." State which part of the context your answer is based on.
+--- Nachricht:
+Context:
+<Record assetManager='NORTHERN TRUST CORP'>
+
+Examples:
+
+
+Question:
+Which asset manager held exactly 11,767,054 shares of PAYPAL HLDGS INC as of September 30, 2023?
+
+Answer:
+
+===== Variante B (Standardanweisung der Bibliothek, nur Ergebniszeilen), Frage FA3c
+--- Systemanweisung:
+Answer the user question using the provided context.
+--- Nachricht:
+Context:
+<Record assetManager='NORTHERN TRUST CORP'>
+
+Examples:
+
+
+Question:
+Which asset manager held exactly 11,767,054 shares of PAYPAL HLDGS INC as of September 30, 2023?
+
+Answer:
+
+===== Variante C (eigene Anweisung, Abfrage und Ergebniszeilen), Frage FA3c
+--- Systemanweisung:
+Answer the user question using only the provided context. Do not use your own knowledge. If the context does not contain the information needed to answer the question, reply exactly: "The provided data does not contain this information." State which part of the context your answer is based on.
+--- Nachricht:
+Context:
+Cypher query that produced the following result:
+MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE c.name = 'PAYPAL HLDGS INC'
+  AND o.shares = 11767054
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager;
+
+Query result:
+<Record assetManager='NORTHERN TRUST CORP'>
+
+Examples:
+
+
+Question:
+Which asset manager held exactly 11,767,054 shares of PAYPAL HLDGS INC as of September 30, 2023?
+
+Answer:
+

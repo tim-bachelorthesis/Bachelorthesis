@@ -15,6 +15,7 @@ Diese Datei beschreibt Schritt für Schritt, wie die Ergebnisse der Arbeit entst
 | 7 | Auswertung | `09_…` | `ergebnisse/experiment_lauf1_auswertung.xlsx` |
 | 8 | Stabilitätscheck (Lauf 2) | `lauf2_auswahl.py`, `07_…`, `08_…`, `10_…` | `ergebnisse/experiment_lauf2_stabilitaet.xlsx` |
 | 9 | Eigene Stichprobe | `11_…` | `ergebnisse/experiment_lauf1_stichprobe_vergleich.xlsx` |
+| 10 | Zusatztest Antwortschritt (nach dem Hauptlauf) | `zusatztest_antwortschritt.py`, `08_…` | `zusatztest_antwortschritt/auswertung.xlsx` |
 
 Alle Werte, die das Vorgehen bestimmen, stehen in `skripte/einstellungen.py`: Modelle, Parameter, Anweisungen an die Modelle, die Abfrage für GraphRAG, die Obergrenze für den Kontext, die Fragetypen, die Größe der Stichprobe und die Schwelle für Kappa. Die Skripte lesen sie von dort.
 
@@ -150,3 +151,23 @@ Eine Person bewertet ausgewählte Antworten selbst. Der Vergleich mit dem Bewert
 - Cohens Kappa für `correctness` über alle Antworten der Stichprobe, mit der Rechnung (beobachtete und zufällige Übereinstimmung) und dem Vergleich mit `KAPPA_SCHWELLE` in `einstellungen.py`. Liegt Kappa nicht darüber, gelten die Urteile des Bewerters als nicht zuverlässig genug.
 - eine Gegenüberstellung der Urteile (eigenes Urteil gegen Bewerter)
 - alle Antworten mit beiden Urteilen und der Begründung des Bewerters
+
+## 10. Zusatztest zum Antwortschritt (nach dem Hauptlauf)
+
+Der Test entstand nach dem Hauptlauf und ändert dessen Ergebnisse nicht. Alles liegt im Ordner `zusatztest_antwortschritt/`. Aus Lauf 1 gelesen werden nur `experiment_lauf1.csv`, `experiment_lauf1_bewertung.csv` und `experiment_lauf1_einstellungen.json`, die Musterlösungen kommen aus `daten/fragenkatalog.csv`.
+
+**Fälle:** alle Antworten von Text-to-Cypher aus Lauf 1 in den vier Fragetypen mit dem Urteil no_answer, obwohl der Bewerter den Kontext als ausreichend beurteilt hat (`context_sufficient` = yes). Im Stand der Arbeit sind das 16.
+
+**Vorgehen:** Nur der Antwortschritt wird wiederholt, mit Frage, Abfrage und Ergebniszeilen aus Lauf 1. Eine neue Abfrage gibt es nicht. Jeder Fall wird in drei Varianten beantwortet, mit demselben Sprachmodell (`gpt-6.1-sol`) und denselben Einstellungen wie in Lauf 1:
+
+| Variante | Anweisung | Kontext | Zweck |
+|---|---|---|---|
+| A | eigene Anweisung (wie in Lauf 1) | nur die Ergebniszeilen (wie in Lauf 1) | Einfluss des Zufalls |
+| B | Standardanweisung der Bibliothek („Answer the user question using the provided context.“) | nur die Ergebniszeilen | Einfluss der eigenen Anweisung |
+| C | eigene Anweisung | Abfrage und Ergebniszeilen | Wirkung der Abfrage im Kontext |
+
+Die Frage bekommt das Sprachmodell in allen Varianten gleich und getrennt vom Kontext, wie in Lauf 1.
+
+**Bewertung:** mit dem unveränderten `08_…`. Der Bewerter bekommt in allen drei Varianten dieselbe Eingabe wie in Lauf 1, also auch die Abfrage. Nur die Antwort unterscheidet sich.
+
+**Ergebnis:** `antworten.csv` mit `antworten_einstellungen.json`, `antworten_bewertung.csv` mit `antworten_bewertung_einstellungen.json` und `auswertung.xlsx` mit der Anzahl richtiger Antworten je Fragetyp und Variante (Blätter Übersicht, Fälle, Antworten, Erklärung). `vorschau_FA3c.txt` zeigt für einen Fall die Anweisung und die Nachricht an das Sprachmodell, das die Antworten erzeugt (`gpt-6.1-sol`), in allen drei Varianten.

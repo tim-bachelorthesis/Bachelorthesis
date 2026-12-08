@@ -22,6 +22,7 @@ Beide Ansätze beantworten dieselben Fragen auf demselben Wissensgraphen in Neo4
 | `skripte/fragenkatalog_erstellen.py` | erzeugt den Fragenkatalog: Fragen aus Vorlagen, Musterlösungen aus `daten/beteiligungen.csv`, Textfragen aus `daten/textfragen.csv` |
 | `daten/fragenkatalog.csv` | Fragen mit Musterlösungen, erzeugt von `skripte/fragenkatalog_erstellen.py` (`fragenkatalog_test.csv`: Testfragen) |
 | `ergebnisse/` | Prüfprotokoll des Graphen, Ausgabe des Selbsttests, Antworten und Bewertungen (CSV) mit den Einstellungen jedes Laufs (JSON), Auswertungen (Excel), eigene Stichprobe (Prüfliste, Kontexte, Vergleich) |
+| `zusatztest_antwortschritt/` | Zusatztest nach dem Hauptlauf: Fälle, in denen Text-to-Cypher in Lauf 1 trotz ausreichendem Kontext keine Antwort gab, neu beantwortet in drei Varianten des Antwortschritts (Skript, Antworten, Bewertung, Auswertung). Nicht Teil des Hauptexperiments |
 
 ## Wissensgraph
 
@@ -74,6 +75,15 @@ python skripte/11_stichprobe.py ergebnisse/experiment_lauf1.csv --auswerten  # n
 ```
 
 Mit `--test` laufen die Skripte 06 und 07 mit den Testfragen. Ein abgebrochener Lauf wird beim erneuten Aufruf fortgesetzt.
+
+Zusatztest zum Antwortschritt bei Text-to-Cypher (nach dem Hauptlauf, schreibt nur in den eigenen Ordner):
+
+```bash
+python zusatztest_antwortschritt/zusatztest_antwortschritt.py --vorschau     # Eingaben für einen Fall zeigen, ohne API
+python zusatztest_antwortschritt/zusatztest_antwortschritt.py                # Fälle in drei Varianten beantworten
+python skripte/08_bewertung.py zusatztest_antwortschritt/antworten.csv       # Bewertung mit dem unveränderten Skript 08
+python zusatztest_antwortschritt/zusatztest_antwortschritt.py --auswertung   # Excel-Datei erstellen
+```
 
 ## Datenquelle und Lizenz
 

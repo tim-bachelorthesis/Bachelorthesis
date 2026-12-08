@@ -1,0 +1,469 @@
+﻿zeitpunkt;lauf;frage_id;typ;variante;frage;antwort;status;fehler;cypher;unternehmen_im_kontext;abschnitte_im_kontext;datensaetze;kontext_zeichen_original;kontext_gekuerzt;kontext
+2026-12-07T17:13:33;A;FA3c;Fakt;text2cypher;Which asset manager held exactly 11,767,054 shares of PAYPAL HLDGS INC as of September 30, 2023?;NORTHERN TRUST CORP, based on the context’s `assetManager` field.;ok;;"MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE c.name = 'PAYPAL HLDGS INC'
+  AND o.shares = 11767054
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager;";;;1;43;nein;<Record assetManager='NORTHERN TRUST CORP'>
+2026-12-07T17:13:35;B;FA3c;Fakt;text2cypher;Which asset manager held exactly 11,767,054 shares of PAYPAL HLDGS INC as of September 30, 2023?;NORTHERN TRUST CORP;ok;;"MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE c.name = 'PAYPAL HLDGS INC'
+  AND o.shares = 11767054
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager;";;;1;43;nein;<Record assetManager='NORTHERN TRUST CORP'>
+2026-12-07T17:13:38;C;FA3c;Fakt;text2cypher;Which asset manager held exactly 11,767,054 shares of PAYPAL HLDGS INC as of September 30, 2023?;NORTHERN TRUST CORP, based on the query result identifying the asset manager that matched the specified share count and report date.;ok;;"MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE c.name = 'PAYPAL HLDGS INC'
+  AND o.shares = 11767054
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager;";;;1;43;nein;<Record assetManager='NORTHERN TRUST CORP'>
+2026-12-07T17:13:41;A;FA3d;Fakt;text2cypher;Which asset manager held exactly 41,721,529 shares of AMAZON as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE (toUpper(c.name) CONTAINS 'AMAZON' OR c.ticker = 'AMZN')
+  AND o.shares = 41721529
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik";;;1;44;nein;<Record assetManager='AMUNDI' cik='1330387'>
+2026-12-07T17:13:43;B;FA3d;Fakt;text2cypher;Which asset manager held exactly 41,721,529 shares of AMAZON as of September 30, 2023?;AMUNDI.;ok;;"MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE (toUpper(c.name) CONTAINS 'AMAZON' OR c.ticker = 'AMZN')
+  AND o.shares = 41721529
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik";;;1;44;nein;<Record assetManager='AMUNDI' cik='1330387'>
+2026-12-07T17:13:45;C;FA3d;Fakt;text2cypher;Which asset manager held exactly 41,721,529 shares of AMAZON as of September 30, 2023?;AMUNDI held exactly 41,721,529 shares of AMAZON as of September 30, 2023, based on the provided query result (`assetManager='AMUNDI'`).;ok;;"MATCH (am:AssetManager)-[o:OWNS]->(c:Company)
+WHERE (toUpper(c.name) CONTAINS 'AMAZON' OR c.ticker = 'AMZN')
+  AND o.shares = 41721529
+  AND o.reportDate = date('2023-09-30')
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik";;;1;44;nein;<Record assetManager='AMUNDI' cik='1330387'>
+2026-12-07T17:13:49;A;AG4c;Aggregation;text2cypher;What was the total value in US dollars of the holdings of WELLINGTON MANAGEMENT GROUP LLP in APPLE INC, AMAZON and PAYPAL HLDGS INC combined as of September 30, 2023?;The combined total value was **$20,994,349,004**, based on the context’s `totalValueUSD` field.;ok;;"MATCH (am:AssetManager {name: 'WELLINGTON MANAGEMENT GROUP LLP'})-[o:OWNS]->(c:Company)
+WHERE c.ticker IN ['AAPL', 'AMZN', 'PYPL']
+  AND o.reportDate = date('2023-09-30')
+RETURN sum(o.value) AS totalValueUSD";;;1;36;nein;<Record totalValueUSD=20994349004.0>
+2026-12-07T17:13:52;B;AG4c;Aggregation;text2cypher;What was the total value in US dollars of the holdings of WELLINGTON MANAGEMENT GROUP LLP in APPLE INC, AMAZON and PAYPAL HLDGS INC combined as of September 30, 2023?;The combined value of WELLINGTON MANAGEMENT GROUP LLP’s holdings in Apple Inc., Amazon, and PayPal Holdings Inc. as of September 30, 2023, was **US$20,994,349,004**.;ok;;"MATCH (am:AssetManager {name: 'WELLINGTON MANAGEMENT GROUP LLP'})-[o:OWNS]->(c:Company)
+WHERE c.ticker IN ['AAPL', 'AMZN', 'PYPL']
+  AND o.reportDate = date('2023-09-30')
+RETURN sum(o.value) AS totalValueUSD";;;1;36;nein;<Record totalValueUSD=20994349004.0>
+2026-12-07T17:13:54;C;AG4c;Aggregation;text2cypher;What was the total value in US dollars of the holdings of WELLINGTON MANAGEMENT GROUP LLP in APPLE INC, AMAZON and PAYPAL HLDGS INC combined as of September 30, 2023?;The combined holdings were valued at **$20,994,349,004** as of September 30, 2023, based on the query result `totalValueUSD=20994349004.0` for AAPL, AMZN, and PYPL.;ok;;"MATCH (am:AssetManager {name: 'WELLINGTON MANAGEMENT GROUP LLP'})-[o:OWNS]->(c:Company)
+WHERE c.ticker IN ['AAPL', 'AMZN', 'PYPL']
+  AND o.reportDate = date('2023-09-30')
+RETURN sum(o.value) AS totalValueUSD";;;1;36;nein;<Record totalValueUSD=20994349004.0>
+2026-12-07T17:13:56;A;MH1a;Multi-Hop;text2cypher;Which asset managers held PG&E CORP positions worth more than USD 1 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[pge:OWNS]->(:Company {name: 'PG&E CORP'}),
+      (am)-[paypal:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE pge.reportDate = date('2023-09-30')
+  AND pge.value > 1000000000
+  AND paypal.reportDate = date('2023-09-30')
+  AND paypal.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;2;106;nein;"<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='STATE STREET CORP' cik='93751'>"
+2026-12-07T17:14:00;B;MH1a;Multi-Hop;text2cypher;Which asset managers held PG&E CORP positions worth more than USD 1 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;"- BlackRock Inc.
+- State Street Corp.";ok;;"MATCH (am:AssetManager)-[pge:OWNS]->(:Company {name: 'PG&E CORP'}),
+      (am)-[paypal:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE pge.reportDate = date('2023-09-30')
+  AND pge.value > 1000000000
+  AND paypal.reportDate = date('2023-09-30')
+  AND paypal.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;2;106;nein;"<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='STATE STREET CORP' cik='93751'>"
+2026-12-07T17:14:03;C;MH1a;Multi-Hop;text2cypher;Which asset managers held PG&E CORP positions worth more than USD 1 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;"Based on the query result, the asset managers holding positions worth more than USD 1 billion in **each** of PG&E CORP and PAYPAL HLDGS INC as of September 30, 2023, were:
+
+- **BlackRock Inc.** — CIK: 1364742
+- **STATE STREET CORP** — CIK: 93751";ok;;"MATCH (am:AssetManager)-[pge:OWNS]->(:Company {name: 'PG&E CORP'}),
+      (am)-[paypal:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE pge.reportDate = date('2023-09-30')
+  AND pge.value > 1000000000
+  AND paypal.reportDate = date('2023-09-30')
+  AND paypal.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;2;106;nein;"<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='STATE STREET CORP' cik='93751'>"
+2026-12-07T17:14:05;A;MH1c;Multi-Hop;text2cypher;Which asset managers held AMAZON positions worth more than USD 20 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[amazonHolding:OWNS]->(amazon:Company),
+      (am)-[paypalHolding:OWNS]->(paypal:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND toUpper(paypal.name) = 'PAYPAL HLDGS INC'
+  AND amazonHolding.reportDate = date('2023-09-30')
+  AND paypalHolding.reportDate = date('2023-09-30')
+  AND amazonHolding.value > 20000000000
+  AND paypalHolding.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;3;174;nein;"<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='GEODE CAPITAL MANAGEMENT, LLC' cik='1214717'>
+<Record assetManager='STATE STREET CORP' cik='93751'>"
+2026-12-07T17:14:08;B;MH1c;Multi-Hop;text2cypher;Which asset managers held AMAZON positions worth more than USD 20 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;"As of September 30, 2023, the following asset managers met both thresholds:
+
+- BlackRock Inc.
+- GEODE CAPITAL MANAGEMENT, LLC
+- STATE STREET CORP";ok;;"MATCH (am:AssetManager)-[amazonHolding:OWNS]->(amazon:Company),
+      (am)-[paypalHolding:OWNS]->(paypal:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND toUpper(paypal.name) = 'PAYPAL HLDGS INC'
+  AND amazonHolding.reportDate = date('2023-09-30')
+  AND paypalHolding.reportDate = date('2023-09-30')
+  AND amazonHolding.value > 20000000000
+  AND paypalHolding.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;3;174;nein;"<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='GEODE CAPITAL MANAGEMENT, LLC' cik='1214717'>
+<Record assetManager='STATE STREET CORP' cik='93751'>"
+2026-12-07T17:14:10;C;MH1c;Multi-Hop;text2cypher;Which asset managers held AMAZON positions worth more than USD 20 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;"Based on the provided Cypher query results, the asset managers meeting both thresholds as of September 30, 2023, were:
+
+- **BlackRock Inc.** — CIK: 1364742
+- **GEODE CAPITAL MANAGEMENT, LLC** — CIK: 1214717
+- **STATE STREET CORP** — CIK: 93751";ok;;"MATCH (am:AssetManager)-[amazonHolding:OWNS]->(amazon:Company),
+      (am)-[paypalHolding:OWNS]->(paypal:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND toUpper(paypal.name) = 'PAYPAL HLDGS INC'
+  AND amazonHolding.reportDate = date('2023-09-30')
+  AND paypalHolding.reportDate = date('2023-09-30')
+  AND amazonHolding.value > 20000000000
+  AND paypalHolding.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;3;174;nein;"<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='GEODE CAPITAL MANAGEMENT, LLC' cik='1214717'>
+<Record assetManager='STATE STREET CORP' cik='93751'>"
+2026-12-07T17:14:12;A;MH1e;Multi-Hop;text2cypher;Which asset managers held NVIDIA CORPORATION positions worth more than USD 30 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[nv:OWNS]->(:Company {name: 'NVIDIA CORPORATION'}),
+      (am)-[pp:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE nv.reportDate = date('2023-09-30')
+  AND pp.reportDate = date('2023-09-30')
+  AND nv.value > 30000000000
+  AND pp.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+ORDER BY assetManager;";;;2;106;nein;"<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='STATE STREET CORP' cik='93751'>"
+2026-12-07T17:14:15;B;MH1e;Multi-Hop;text2cypher;Which asset managers held NVIDIA CORPORATION positions worth more than USD 30 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;BlackRock Inc. and STATE STREET CORP.;ok;;"MATCH (am:AssetManager)-[nv:OWNS]->(:Company {name: 'NVIDIA CORPORATION'}),
+      (am)-[pp:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE nv.reportDate = date('2023-09-30')
+  AND pp.reportDate = date('2023-09-30')
+  AND nv.value > 30000000000
+  AND pp.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+ORDER BY assetManager;";;;2;106;nein;"<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='STATE STREET CORP' cik='93751'>"
+2026-12-07T17:14:17;C;MH1e;Multi-Hop;text2cypher;Which asset managers held NVIDIA CORPORATION positions worth more than USD 30 billion and PAYPAL HLDGS INC positions worth more than USD 1 billion as of September 30, 2023?;"Based on the provided query result, the asset managers were:
+
+- **BlackRock Inc.** (CIK: 1364742)
+- **STATE STREET CORP** (CIK: 93751)
+
+Both met the specified holding-value thresholds as of September 30, 2023.";ok;;"MATCH (am:AssetManager)-[nv:OWNS]->(:Company {name: 'NVIDIA CORPORATION'}),
+      (am)-[pp:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE nv.reportDate = date('2023-09-30')
+  AND pp.reportDate = date('2023-09-30')
+  AND nv.value > 30000000000
+  AND pp.value > 1000000000
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+ORDER BY assetManager;";;;2;106;nein;"<Record assetManager='BlackRock Inc.' cik='1364742'>
+<Record assetManager='STATE STREET CORP' cik='93751'>"
+2026-12-07T17:14:19;A;MH2a;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of APPLE INC but not of MICROSOFT CORP as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(apple:Company {name: 'APPLE INC'})
+WHERE owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[msOwns:OWNS]->(:Company {name: 'MICROSOFT CORP'})
+    WHERE msOwns.reportDate = date('2023-09-30')
+      AND msOwns.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik";;;1;60;nein;<Record assetManager='Berkshire Hathaway Inc' cik='1067983'>
+2026-12-07T17:14:22;B;MH2a;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of APPLE INC but not of MICROSOFT CORP as of September 30, 2023?;Berkshire Hathaway Inc.;ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(apple:Company {name: 'APPLE INC'})
+WHERE owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[msOwns:OWNS]->(:Company {name: 'MICROSOFT CORP'})
+    WHERE msOwns.reportDate = date('2023-09-30')
+      AND msOwns.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik";;;1;60;nein;<Record assetManager='Berkshire Hathaway Inc' cik='1067983'>
+2026-12-07T17:14:25;C;MH2a;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of APPLE INC but not of MICROSOFT CORP as of September 30, 2023?;"Berkshire Hathaway Inc (CIK: 1067983) was the only asset manager returned as holding shares of APPLE INC but not MICROSOFT CORP as of September 30, 2023.
+
+This is based on the provided query result, which filters for positive Apple holdings and no positive Microsoft holdings on that date.";ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(apple:Company {name: 'APPLE INC'})
+WHERE owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[msOwns:OWNS]->(:Company {name: 'MICROSOFT CORP'})
+    WHERE msOwns.reportDate = date('2023-09-30')
+      AND msOwns.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik";;;1;60;nein;<Record assetManager='Berkshire Hathaway Inc' cik='1067983'>
+2026-12-07T17:14:27;A;MH2b;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of AMAZON but not of NVIDIA CORPORATION as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[o:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND o.reportDate = date('2023-09-30')
+  AND o.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[n:OWNS]->(nvidia:Company)
+    WHERE toUpper(nvidia.name) = 'NVIDIA CORPORATION'
+      AND n.reportDate = date('2023-09-30')
+      AND n.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+ORDER BY assetManager";;;1;60;nein;<Record assetManager='Berkshire Hathaway Inc' cik='1067983'>
+2026-12-07T17:14:30;B;MH2b;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of AMAZON but not of NVIDIA CORPORATION as of September 30, 2023?;The provided context identifies **Berkshire Hathaway Inc.** but includes no holdings data. Therefore, it’s not possible to determine which asset managers held Amazon but not NVIDIA as of September 30, 2023.;ok;;"MATCH (am:AssetManager)-[o:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND o.reportDate = date('2023-09-30')
+  AND o.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[n:OWNS]->(nvidia:Company)
+    WHERE toUpper(nvidia.name) = 'NVIDIA CORPORATION'
+      AND n.reportDate = date('2023-09-30')
+      AND n.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+ORDER BY assetManager";;;1;60;nein;<Record assetManager='Berkshire Hathaway Inc' cik='1067983'>
+2026-12-07T17:14:32;C;MH2b;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of AMAZON but not of NVIDIA CORPORATION as of September 30, 2023?;"Berkshire Hathaway Inc (CIK: 1067983) was the only asset manager returned as holding shares of AMAZON but not NVIDIA CORPORATION as of September 30, 2023.
+
+This is based on the provided query result, which contains one matching record.";ok;;"MATCH (am:AssetManager)-[o:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND o.reportDate = date('2023-09-30')
+  AND o.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[n:OWNS]->(nvidia:Company)
+    WHERE toUpper(nvidia.name) = 'NVIDIA CORPORATION'
+      AND n.reportDate = date('2023-09-30')
+      AND n.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+ORDER BY assetManager";;;1;60;nein;<Record assetManager='Berkshire Hathaway Inc' cik='1067983'>
+2026-12-07T17:14:34;A;MH2c;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of MICROSOFT CORP but not of PAYPAL HLDGS INC as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(ms:Company {name: 'MICROSOFT CORP'})
+WHERE owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[pp:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+    WHERE pp.reportDate = date('2023-09-30')
+      AND pp.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik";;;1;61;nein;<Record assetManager='Capital World Investors' cik='1422849'>
+2026-12-07T17:14:38;B;MH2c;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of MICROSOFT CORP but not of PAYPAL HLDGS INC as of September 30, 2023?;The provided context identifies **Capital World Investors (CIK 1422849)** but contains no holdings data. Therefore, it is not possible to determine whether it held MICROSOFT CORP but not PAYPAL HLDGS INC as of September 30, 2023.;ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(ms:Company {name: 'MICROSOFT CORP'})
+WHERE owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[pp:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+    WHERE pp.reportDate = date('2023-09-30')
+      AND pp.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik";;;1;61;nein;<Record assetManager='Capital World Investors' cik='1422849'>
+2026-12-07T17:14:40;C;MH2c;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of MICROSOFT CORP but not of PAYPAL HLDGS INC as of September 30, 2023?;Capital World Investors (CIK: 1422849) held shares of MICROSOFT CORP but not PAYPAL HLDGS INC as of September 30, 2023, based on the provided Cypher query result.;ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(ms:Company {name: 'MICROSOFT CORP'})
+WHERE owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[pp:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+    WHERE pp.reportDate = date('2023-09-30')
+      AND pp.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik";;;1;61;nein;<Record assetManager='Capital World Investors' cik='1422849'>
+2026-12-07T17:14:42;A;MH2d;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of AMAZON but not of PAYPAL HLDGS INC as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[paypalOwnership:OWNS]->(paypal:Company)
+    WHERE toUpper(paypal.name) = 'PAYPAL HLDGS INC'
+      AND paypalOwnership.reportDate = date('2023-09-30')
+      AND paypalOwnership.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;2;122;nein;"<Record assetManager='Berkshire Hathaway Inc' cik='1067983'>
+<Record assetManager='Capital World Investors' cik='1422849'>"
+2026-12-07T17:14:46;B;MH2d;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of AMAZON but not of PAYPAL HLDGS INC as of September 30, 2023?;Cannot determine from the provided context. It lists Berkshire Hathaway Inc and Capital World Investors, but provides no AMAZON or PAYPAL HLDGS INC holdings data as of September 30, 2023.;ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[paypalOwnership:OWNS]->(paypal:Company)
+    WHERE toUpper(paypal.name) = 'PAYPAL HLDGS INC'
+      AND paypalOwnership.reportDate = date('2023-09-30')
+      AND paypalOwnership.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;2;122;nein;"<Record assetManager='Berkshire Hathaway Inc' cik='1067983'>
+<Record assetManager='Capital World Investors' cik='1422849'>"
+2026-12-07T17:14:49;C;MH2d;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of AMAZON but not of PAYPAL HLDGS INC as of September 30, 2023?;"Based on the query results, the asset managers that held AMAZON shares but not PAYPAL HLDGS INC shares as of September 30, 2023, were:
+
+- **Berkshire Hathaway Inc** — CIK: 1067983
+- **Capital World Investors** — CIK: 1422849";ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[paypalOwnership:OWNS]->(paypal:Company)
+    WHERE toUpper(paypal.name) = 'PAYPAL HLDGS INC'
+      AND paypalOwnership.reportDate = date('2023-09-30')
+      AND paypalOwnership.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;2;122;nein;"<Record assetManager='Berkshire Hathaway Inc' cik='1067983'>
+<Record assetManager='Capital World Investors' cik='1422849'>"
+2026-12-07T17:14:51;A;MH2e;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of NVIDIA CORPORATION but not of PAYPAL HLDGS INC as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(nvidia:Company)
+WHERE nvidia.name = 'NVIDIA CORPORATION'
+  AND owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[paypalOwns:OWNS]->(paypal:Company)
+    WHERE paypal.name = 'PAYPAL HLDGS INC'
+      AND paypalOwns.reportDate = date('2023-09-30')
+      AND paypalOwns.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+ORDER BY assetManager;";;;1;61;nein;<Record assetManager='Capital World Investors' cik='1422849'>
+2026-12-07T17:14:54;B;MH2e;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of NVIDIA CORPORATION but not of PAYPAL HLDGS INC as of September 30, 2023?;The provided context identifies **Capital World Investors**, but includes no holdings data. Therefore, I can’t determine whether it held NVIDIA CORPORATION but not PAYPAL HLDGS INC as of September 30, 2023.;ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(nvidia:Company)
+WHERE nvidia.name = 'NVIDIA CORPORATION'
+  AND owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[paypalOwns:OWNS]->(paypal:Company)
+    WHERE paypal.name = 'PAYPAL HLDGS INC'
+      AND paypalOwns.reportDate = date('2023-09-30')
+      AND paypalOwns.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+ORDER BY assetManager;";;;1;61;nein;<Record assetManager='Capital World Investors' cik='1422849'>
+2026-12-07T17:14:57;C;MH2e;Multi-Hop;text2cypher;Which asset managers in the dataset held shares of NVIDIA CORPORATION but not of PAYPAL HLDGS INC as of September 30, 2023?;"Capital World Investors (CIK: 1422849).
+
+This is based on the provided query result, which identifies asset managers holding NVIDIA CORPORATION shares but no PAYPAL HLDGS INC shares as of September 30, 2023.";ok;;"MATCH (am:AssetManager)-[owns:OWNS]->(nvidia:Company)
+WHERE nvidia.name = 'NVIDIA CORPORATION'
+  AND owns.reportDate = date('2023-09-30')
+  AND owns.shares > 0
+  AND NOT EXISTS {
+    MATCH (am)-[paypalOwns:OWNS]->(paypal:Company)
+    WHERE paypal.name = 'PAYPAL HLDGS INC'
+      AND paypalOwns.reportDate = date('2023-09-30')
+      AND paypalOwns.shares > 0
+  }
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik
+ORDER BY assetManager;";;;1;61;nein;<Record assetManager='Capital World Investors' cik='1422849'>
+2026-12-07T17:15:02;A;MH3b;Multi-Hop;text2cypher;How many shares of PG&E CORP did the asset manager with the second-largest MICROSOFT CORP position by value hold as of September 30, 2023?;104,108,802 shares, based on the context’s `<Record shares=104108802>`.;ok;;"MATCH (am:AssetManager)-[ms:OWNS]->(:Company {name: 'MICROSOFT CORP'})
+WHERE ms.reportDate = date('2023-09-30')
+WITH am, ms
+ORDER BY ms.value DESC
+SKIP 1
+LIMIT 1
+MATCH (am)-[pg:OWNS]->(:Company {name: 'PG&E CORP'})
+WHERE pg.reportDate = date('2023-09-30')
+RETURN pg.shares AS shares";;;1;25;nein;<Record shares=104108802>
+2026-12-07T17:15:04;B;MH3b;Multi-Hop;text2cypher;How many shares of PG&E CORP did the asset manager with the second-largest MICROSOFT CORP position by value hold as of September 30, 2023?;104,108,802 shares.;ok;;"MATCH (am:AssetManager)-[ms:OWNS]->(:Company {name: 'MICROSOFT CORP'})
+WHERE ms.reportDate = date('2023-09-30')
+WITH am, ms
+ORDER BY ms.value DESC
+SKIP 1
+LIMIT 1
+MATCH (am)-[pg:OWNS]->(:Company {name: 'PG&E CORP'})
+WHERE pg.reportDate = date('2023-09-30')
+RETURN pg.shares AS shares";;;1;25;nein;<Record shares=104108802>
+2026-12-07T17:15:08;C;MH3b;Multi-Hop;text2cypher;How many shares of PG&E CORP did the asset manager with the second-largest MICROSOFT CORP position by value hold as of September 30, 2023?;The asset manager held **104,108,802 shares** of PG&E CORP as of September 30, 2023, based on the provided query result, `<Record shares=104108802>`.;ok;;"MATCH (am:AssetManager)-[ms:OWNS]->(:Company {name: 'MICROSOFT CORP'})
+WHERE ms.reportDate = date('2023-09-30')
+WITH am, ms
+ORDER BY ms.value DESC
+SKIP 1
+LIMIT 1
+MATCH (am)-[pg:OWNS]->(:Company {name: 'PG&E CORP'})
+WHERE pg.reportDate = date('2023-09-30')
+RETURN pg.shares AS shares";;;1;25;nein;<Record shares=104108802>
+2026-12-07T17:15:10;A;MH3c;Multi-Hop;text2cypher;How many shares of APPLE INC did the asset manager with the second-largest NVIDIA CORPORATION position by value hold as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (manager:AssetManager)-[position:OWNS]->(:Company {name: 'NVIDIA CORPORATION'})
+WHERE position.reportDate = date('2023-09-30')
+WITH manager
+ORDER BY position.value DESC
+SKIP 1
+LIMIT 1
+MATCH (manager)-[holding:OWNS]->(:Company {name: 'APPLE INC'})
+WHERE holding.reportDate = date('2023-09-30')
+RETURN holding.shares AS shares;";;;1;25;nein;<Record shares=298321726>
+2026-12-07T17:15:12;B;MH3c;Multi-Hop;text2cypher;How many shares of APPLE INC did the asset manager with the second-largest NVIDIA CORPORATION position by value hold as of September 30, 2023?;298,321,726 shares.;ok;;"MATCH (manager:AssetManager)-[position:OWNS]->(:Company {name: 'NVIDIA CORPORATION'})
+WHERE position.reportDate = date('2023-09-30')
+WITH manager
+ORDER BY position.value DESC
+SKIP 1
+LIMIT 1
+MATCH (manager)-[holding:OWNS]->(:Company {name: 'APPLE INC'})
+WHERE holding.reportDate = date('2023-09-30')
+RETURN holding.shares AS shares;";;;1;25;nein;<Record shares=298321726>
+2026-12-07T17:15:14;C;MH3c;Multi-Hop;text2cypher;How many shares of APPLE INC did the asset manager with the second-largest NVIDIA CORPORATION position by value hold as of September 30, 2023?;The asset manager held **298,321,726 shares of APPLE INC** as of September 30, 2023, based on the query result `<Record shares=298321726>`.;ok;;"MATCH (manager:AssetManager)-[position:OWNS]->(:Company {name: 'NVIDIA CORPORATION'})
+WHERE position.reportDate = date('2023-09-30')
+WITH manager
+ORDER BY position.value DESC
+SKIP 1
+LIMIT 1
+MATCH (manager)-[holding:OWNS]->(:Company {name: 'APPLE INC'})
+WHERE holding.reportDate = date('2023-09-30')
+RETURN holding.shares AS shares;";;;1;25;nein;<Record shares=298321726>
+2026-12-07T17:15:17;A;MH3d;Multi-Hop;text2cypher;How many shares of NVIDIA CORPORATION did the asset manager with the second-largest PG&E CORP position by value hold as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[p:OWNS]->(:Company {name: 'PG&E CORP'})
+WHERE p.reportDate = date('2023-09-30')
+WITH am
+ORDER BY p.value DESC
+SKIP 1
+LIMIT 1
+MATCH (am)-[n:OWNS]->(:Company {name: 'NVIDIA CORPORATION'})
+WHERE n.reportDate = date('2023-09-30')
+RETURN n.shares AS shares";;;1;25;nein;<Record shares=179720414>
+2026-12-07T17:15:20;B;MH3d;Multi-Hop;text2cypher;How many shares of NVIDIA CORPORATION did the asset manager with the second-largest PG&E CORP position by value hold as of September 30, 2023?;179,720,414 shares.;ok;;"MATCH (am:AssetManager)-[p:OWNS]->(:Company {name: 'PG&E CORP'})
+WHERE p.reportDate = date('2023-09-30')
+WITH am
+ORDER BY p.value DESC
+SKIP 1
+LIMIT 1
+MATCH (am)-[n:OWNS]->(:Company {name: 'NVIDIA CORPORATION'})
+WHERE n.reportDate = date('2023-09-30')
+RETURN n.shares AS shares";;;1;25;nein;<Record shares=179720414>
+2026-12-07T17:15:22;C;MH3d;Multi-Hop;text2cypher;How many shares of NVIDIA CORPORATION did the asset manager with the second-largest PG&E CORP position by value hold as of September 30, 2023?;The asset manager held **179,720,414 shares** of NVIDIA CORPORATION as of September 30, 2023, based on the query result `<Record shares=179720414>`.;ok;;"MATCH (am:AssetManager)-[p:OWNS]->(:Company {name: 'PG&E CORP'})
+WHERE p.reportDate = date('2023-09-30')
+WITH am
+ORDER BY p.value DESC
+SKIP 1
+LIMIT 1
+MATCH (am)-[n:OWNS]->(:Company {name: 'NVIDIA CORPORATION'})
+WHERE n.reportDate = date('2023-09-30')
+RETURN n.shares AS shares";;;1;25;nein;<Record shares=179720414>
+2026-12-07T17:15:25;A;MH3e;Multi-Hop;text2cypher;How many shares of AMAZON did the asset manager with the second-largest PAYPAL HLDGS INC position by value hold as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (manager:AssetManager)-[position:OWNS]->(paypal:Company)
+WHERE paypal.name = 'PAYPAL HLDGS INC'
+  AND position.reportDate = date('2023-09-30')
+WITH manager, SUM(position.value) AS positionValue
+ORDER BY positionValue DESC
+SKIP 1
+LIMIT 1
+MATCH (manager)-[holding:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND holding.reportDate = date('2023-09-30')
+RETURN SUM(holding.shares) AS shares;";;;1;25;nein;<Record shares=332449318>
+2026-12-07T17:15:30;B;MH3e;Multi-Hop;text2cypher;How many shares of AMAZON did the asset manager with the second-largest PAYPAL HLDGS INC position by value hold as of September 30, 2023?;332,449,318 shares.;ok;;"MATCH (manager:AssetManager)-[position:OWNS]->(paypal:Company)
+WHERE paypal.name = 'PAYPAL HLDGS INC'
+  AND position.reportDate = date('2023-09-30')
+WITH manager, SUM(position.value) AS positionValue
+ORDER BY positionValue DESC
+SKIP 1
+LIMIT 1
+MATCH (manager)-[holding:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND holding.reportDate = date('2023-09-30')
+RETURN SUM(holding.shares) AS shares;";;;1;25;nein;<Record shares=332449318>
+2026-12-07T17:15:32;C;MH3e;Multi-Hop;text2cypher;How many shares of AMAZON did the asset manager with the second-largest PAYPAL HLDGS INC position by value hold as of September 30, 2023?;The asset manager held **332,449,318 shares of AMAZON** as of September 30, 2023, based on the provided Cypher query result, `<Record shares=332449318>`.;ok;;"MATCH (manager:AssetManager)-[position:OWNS]->(paypal:Company)
+WHERE paypal.name = 'PAYPAL HLDGS INC'
+  AND position.reportDate = date('2023-09-30')
+WITH manager, SUM(position.value) AS positionValue
+ORDER BY positionValue DESC
+SKIP 1
+LIMIT 1
+MATCH (manager)-[holding:OWNS]->(amazon:Company)
+WHERE toUpper(amazon.name) CONTAINS 'AMAZON'
+  AND holding.reportDate = date('2023-09-30')
+RETURN SUM(holding.shares) AS shares;";;;1;25;nein;<Record shares=332449318>
+2026-12-07T17:15:34;A;MH4e;Multi-Hop;text2cypher;Which asset managers held shares of both PG&E CORP and PAYPAL HLDGS INC and had a higher position value in PG&E CORP than in PAYPAL HLDGS INC as of September 30, 2023?;The provided data does not contain this information.;ok;;"MATCH (am:AssetManager)-[pge:OWNS]->(:Company {name: 'PG&E CORP'}),
+      (am)-[paypal:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE pge.reportDate = date('2023-09-30')
+  AND paypal.reportDate = date('2023-09-30')
+  AND pge.shares > 0
+  AND paypal.shares > 0
+  AND pge.value > paypal.value
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;3;175;nein;"<Record assetManager='AMERIPRISE FINANCIAL INC' cik='820027'>
+<Record assetManager='FMR LLC' cik='315066'>
+<Record assetManager='WELLINGTON MANAGEMENT GROUP LLP' cik='902219'>"
+2026-12-07T17:15:37;B;MH4e;Multi-Hop;text2cypher;Which asset managers held shares of both PG&E CORP and PAYPAL HLDGS INC and had a higher position value in PG&E CORP than in PAYPAL HLDGS INC as of September 30, 2023?;"As of September 30, 2023, the asset managers were:
+
+- AMERIPRISE FINANCIAL INC
+- FMR LLC
+- WELLINGTON MANAGEMENT GROUP LLP";ok;;"MATCH (am:AssetManager)-[pge:OWNS]->(:Company {name: 'PG&E CORP'}),
+      (am)-[paypal:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE pge.reportDate = date('2023-09-30')
+  AND paypal.reportDate = date('2023-09-30')
+  AND pge.shares > 0
+  AND paypal.shares > 0
+  AND pge.value > paypal.value
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;3;175;nein;"<Record assetManager='AMERIPRISE FINANCIAL INC' cik='820027'>
+<Record assetManager='FMR LLC' cik='315066'>
+<Record assetManager='WELLINGTON MANAGEMENT GROUP LLP' cik='902219'>"
+2026-12-07T17:15:40;C;MH4e;Multi-Hop;text2cypher;Which asset managers held shares of both PG&E CORP and PAYPAL HLDGS INC and had a higher position value in PG&E CORP than in PAYPAL HLDGS INC as of September 30, 2023?;"As of September 30, 2023, the qualifying asset managers were:
+
+- **AMERIPRISE FINANCIAL INC** — CIK: 820027
+- **FMR LLC** — CIK: 315066
+- **WELLINGTON MANAGEMENT GROUP LLP** — CIK: 902219
+
+Based on the provided Cypher query result, which identifies managers holding positive shares in both companies with a higher position value in PG&E CORP than in PAYPAL HLDGS INC.";ok;;"MATCH (am:AssetManager)-[pge:OWNS]->(:Company {name: 'PG&E CORP'}),
+      (am)-[paypal:OWNS]->(:Company {name: 'PAYPAL HLDGS INC'})
+WHERE pge.reportDate = date('2023-09-30')
+  AND paypal.reportDate = date('2023-09-30')
+  AND pge.shares > 0
+  AND paypal.shares > 0
+  AND pge.value > paypal.value
+RETURN DISTINCT am.name AS assetManager, am.cik AS cik;";;;3;175;nein;"<Record assetManager='AMERIPRISE FINANCIAL INC' cik='820027'>
+<Record assetManager='FMR LLC' cik='315066'>
+<Record assetManager='WELLINGTON MANAGEMENT GROUP LLP' cik='902219'>"

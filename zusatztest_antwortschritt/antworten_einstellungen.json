@@ -1,0 +1,51 @@
+{
+  "erstellt_am": "2026-12-07T17:13:29",
+  "skript": "zusatztest_antwortschritt.py",
+  "zweck": "Zusatztest zum Antwortschritt bei Text-to-Cypher, nicht Teil des Hauptexperiments",
+  "quelle": "ergebnisse/experiment_lauf1.csv und experiment_lauf1_bewertung.csv",
+  "fragenkatalog": "fragenkatalog.csv",
+  "faelle": [
+    "FA3c",
+    "FA3d",
+    "AG4c",
+    "MH1a",
+    "MH1c",
+    "MH1e",
+    "MH2a",
+    "MH2b",
+    "MH2c",
+    "MH2d",
+    "MH2e",
+    "MH3b",
+    "MH3c",
+    "MH3d",
+    "MH3e",
+    "MH4e"
+  ],
+  "antwortmodell": "gpt-6.1-sol",
+  "modell_parameter": {
+    "reasoning_effort": "medium"
+  },
+  "varianten": {
+    "A": {
+      "anweisung": "Answer the user question using only the provided context. Do not use your own knowledge. If the context does not contain the information needed to answer the question, reply exactly: \"The provided data does not contain this information.\" State which part of the context your answer is based on.",
+      "abfrage_im_kontext": false,
+      "beschreibung": "eigene Anweisung, nur Ergebniszeilen (wie in Lauf 1)"
+    },
+    "B": {
+      "anweisung": "Answer the user question using the provided context.",
+      "abfrage_im_kontext": false,
+      "beschreibung": "Standardanweisung der Bibliothek, nur Ergebniszeilen"
+    },
+    "C": {
+      "anweisung": "Answer the user question using only the provided context. Do not use your own knowledge. If the context does not contain the information needed to answer the question, reply exactly: \"The provided data does not contain this information.\" State which part of the context your answer is based on.",
+      "abfrage_im_kontext": true,
+      "beschreibung": "eigene Anweisung, Abfrage und Ergebniszeilen"
+    }
+  },
+  "vorlage_kontext_c": "Cypher query that produced the following result:\n{abfrage}\n\nQuery result:\n{ergebnis}",
+  "pakete": {
+    "neo4j-graphrag": "1.22.0",
+    "openai": "3.42.0"
+  }
+}
