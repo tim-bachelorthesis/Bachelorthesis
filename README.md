@@ -2,7 +2,7 @@
 
 Code und Daten zur Bachelorarbeit „GraphRAG oder Text-to-Cypher? Ein Vergleich KI-gestützter Ansätze zur Beantwortung von Fragen auf Wissensgraphen“ (Tim S., HWG Ludwigshafen, 2026).
 
-Beide Ansätze beantworten dieselben Fragen auf demselben Wissensgraphen in Neo4j. Der Graph verbindet Auszüge aus Jahresberichten (Form 10-K) von sechs US-Unternehmen mit den Beteiligungen von 15 Fondsgesellschaften (Form 13F, Stichtag 30.09.2023).
+Beide Ansätze beantworten dieselben Fragen auf demselben Wissensgraphen in Neo4j. Der Graph verbindet Auszüge aus Jahresberichten (Form 10-K) von sechs US-Unternehmen mit den Beteiligungen von 15 institutionellen Investoren (Form 13F, Stichtag 30.09.2023). Im Repository heißen sie kurz Fondsgesellschaften.
 
 ## Aufbau des Repositorys
 

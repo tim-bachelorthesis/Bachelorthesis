@@ -29,7 +29,6 @@ Apple (AAPL), Microsoft (MSFT), Amazon (AMZN), NVIDIA (NVDA), PayPal (PYPL), PG&
 - Werte in `beteiligungen.csv` (Spalte `Value`) ab etwa 100 Mio. USD sind im Originaldatensatz auf drei gültige Stellen gerundet. Kleinere Werte (4 von 85) und alle Aktienzahlen (Spalte `shares`) sind exakt. Die Spalte `share_value` ist `Value` geteilt durch `shares` und kein Börsenkurs.
 - Stichprobe gegen die Original-Meldung (31.10.2026): Berkshire Hathaway → Apple, 13F-Meldung 0000950123-23-010898. Berkshire führt Apple dort in 12 Einzelposten. Summe Aktien 915.560.382 (identisch mit dem Datensatz), Summe Wert 156.753.093.002 USD gegenüber 157.000.000.000 USD im Datensatz (Abweichung 0,16 %).
 - Maßstab (Ground Truth) ist dieser Datensatz, nicht die Original-13F-Meldung, weil beide Ansätze nur den Datensatz sehen. Die Spalte `source` enthält den Link zur Original-Meldung bei der SEC.
-- Die Beschränkung auf 6 Unternehmen steht im Exposé
 
 ## Befund Microsoft-Bericht (geprüft am 31.10.2026)
 
