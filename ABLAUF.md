@@ -70,6 +70,7 @@ Jede Frage geht ohne Kontext an das Sprachmodell. Beantwortet das Modell eine Fr
 - Ergebnis ist `ergebnisse/vorab_pruefung.csv` mit der Antwort ohne Kontext. Die Spalte `bekannt` (ja / nein) wird danach von Hand ausgefüllt.
 - Entscheidend ist der Vergleich mit der Musterlösung nach denselben Regeln wie bei der Bewertung, nicht die Selbsteinschätzung des Modells.
 - Danach wird für alle bekannten Fragen gemeinsam entschieden. Sind es nur wenige, werden sie markiert, und der Katalog bleibt unverändert. Sind es viele, werden sie ersetzt, und der Katalog wird neu erzeugt (Schritt 3).
+- Die erste Vorab-Prüfung mit dem ursprünglichen Fragenkatalog steht in `vorab_pruefung_erster_katalog/`. Danach wurden 16 Textfragen und eine Faktenfrage ersetzt (Beschreibung in der dortigen `LIESMICH.md`).
 
 ## 5. Experiment, Lauf 1 (07)
 

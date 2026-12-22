@@ -1,4 +1,4 @@
-# Bereinigter Datensatz (Stand: 20.11.2026)
+# Bereinigter Datensatz (Stand: 22.12.2026)
 
 Grundlage: öffentliche SEC-Daten aus dem Neo4j-Repository
 https://github.com/neo4j-product-examples/graphrag-ebook (Ordner `data`, Lizenz Apache-2.0).
@@ -11,6 +11,10 @@ Die Originaldateien liegen unverändert im Ordner `data` des Neo4j-Repositorys.
 | `jahresberichte/` | 6 Jahresberichte (Form 10-K). In den Graphen geladen werden die Kapitel Item 1, 1A, 7 und 7A |
 | `beteiligungen.csv` | 85 Beteiligungen (Form 13F, Stichtag 30.09.2023) von 15 Fondsgesellschaften an den 6 Unternehmen |
 | `zuordnung_berichte.csv` | manuell geprüfte Zuordnung Unternehmen → Jahresbericht |
+| `fragenkatalog.csv` | 83 Fragen mit Musterlösungen und Quellen |
+| `textfragen.csv` | 20 Textfragen mit Musterlösungen und Fundstellen in den Jahresberichten |
+| `fragenkatalog_test.csv` | fünf Testfragen, mit denen nur geprüft wird, ob die Skripte laufen. Nicht Teil des Experiments |
+| `LICENSE-graphrag-ebook.txt` | Lizenztext (Apache-2.0) des Neo4j-Repositorys, aus dem die Daten stammen |
 
 ## Enthaltene Unternehmen
 
