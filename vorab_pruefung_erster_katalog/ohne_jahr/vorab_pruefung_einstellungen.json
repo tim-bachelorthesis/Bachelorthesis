@@ -1,0 +1,15 @@
+{
+  "erstellt_am": "2026-11-18T13:30:08",
+  "skript": "06_vorab_pruefung.py",
+  "fragenkatalog": "fragenkatalog.csv",
+  "antwortmodell": "gpt-6.1-sol",
+  "modell_parameter": {
+    "reasoning_effort": "medium"
+  },
+  "anweisung_ohne_kontext": "Answer the user question as precisely as possible from your own knowledge. If you do not know the answer, reply exactly: \"I do not know.\"",
+  "pakete": {
+    "neo4j-graphrag": "1.22.0",
+    "neo4j": "6.4.1",
+    "openai": "3.42.0"
+  }
+}

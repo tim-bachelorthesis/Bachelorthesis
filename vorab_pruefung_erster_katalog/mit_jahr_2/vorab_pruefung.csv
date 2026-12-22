@@ -1,0 +1,14 @@
+﻿zeitpunkt;frage_id;typ;frage;musterloesung;antwort_ohne_kontext;bekannt
+2026-11-18T13:58:25;TX3a_jahr;Text;What impact of a change in interest rates does APPLE INC estimate in its annual report for fiscal year 2023 (ended September 30, 2023)?;A hypothetical increase of 100 basis points across all tenors would reduce the fair value of the investment portfolio by USD 3,089 million and increase the annual interest expense on term debt by USD 194 million.;I do not know.;
+2026-11-18T13:58:35;TX3b_jahr;Text;What impact of a change in interest rates does MICROSOFT CORP estimate in its annual report for fiscal year 2023 (ended June 30, 2023)?;A 100 basis point increase in U.S. treasury interest rates would reduce fair value by USD 1,832 million.;I do not know.;
+2026-11-18T13:58:43;TX3c_jahr;Text;What impact of a change in interest rates does PAYPAL HLDGS INC estimate in its annual report for fiscal year 2022?;A hypothetical increase of 100 basis points would reduce the fair value of cash equivalents and available-for-sale debt securities by approximately USD 161 million.;I do not know.;
+2026-11-18T13:58:48;TX3d_jahr;Text;What impact of a change in interest rates does PG&E CORP estimate in its annual report for fiscal year 2022?;A change in interest rates of one percent would have a pre-tax impact on net income of USD 54 million over the next 12 months.;I do not know.;
+2026-11-18T13:59:03;TX4b_jahr;Text;Which foreign currencies matter most for the exchange rate risk of NVIDIA CORPORATION according to its annual report for fiscal year 2023 (ended January 29, 2023)?;The Israeli shekel, which is the primary currency NVIDIA hedges.;"NVIDIA’s fiscal 2023 annual report identifies these as the principal foreign currencies affecting its exchange-rate risk:
+
+- Chinese renminbi
+- Euro
+- Indian rupee
+- Israeli shekel
+- Taiwan dollar
+
+The exposure primarily arises from operating expenses denominated in these currencies.";

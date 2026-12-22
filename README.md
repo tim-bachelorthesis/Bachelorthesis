@@ -20,9 +20,10 @@ Beide Ansätze beantworten dieselben Fragen auf demselben Wissensgraphen in Neo4
 | `skripte/verbindung.py` | gemeinsame Verbindung zu Neo4j, Zugangsdaten aus der `.env` |
 | `skripte/zerlegung.py` | teilt die Jahresberichte in Kapitel und Textabschnitte (genutzt von 01 und 02) |
 | `skripte/fragenkatalog_erstellen.py` | erzeugt den Fragenkatalog: Fragen aus Vorlagen, Musterlösungen aus `daten/beteiligungen.csv`, Textfragen aus `daten/textfragen.csv` |
-| `daten/fragenkatalog.csv` | Fragen mit Musterlösungen, erzeugt von `skripte/fragenkatalog_erstellen.py` (`fragenkatalog_test.csv`: Testfragen) |
+| `daten/fragenkatalog.csv` | Fragen mit Musterlösungen, erzeugt von `skripte/fragenkatalog_erstellen.py` (`fragenkatalog_test.csv`: fünf Testfragen, mit denen nur geprüft wird, ob die Skripte laufen. Nicht Teil des Experiments) |
 | `ergebnisse/` | Prüfprotokoll des Graphen, Ausgabe des Selbsttests, Antworten und Bewertungen (CSV) mit den Einstellungen jedes Laufs (JSON), Auswertungen (Excel), eigene Stichprobe (Prüfliste, Kontexte, Vergleich) |
 | `zusatztest_antwortschritt/` | Zusatztest nach dem Hauptlauf: Fälle, in denen Text-to-Cypher in Lauf 1 trotz ausreichendem Kontext keine Antwort gab, neu beantwortet in drei Varianten des Antwortschritts (Skript, Antworten, Bewertung, Auswertung). Nicht Teil des Hauptexperiments |
+| `vorab_pruefung_erster_katalog/` | erste Vorab-Prüfung mit dem ursprünglichen Fragenkatalog vor dem Austausch einzelner Fragen (Abschnitt 3.5 der Arbeit), Beschreibung in `LIESMICH.md`. Nicht Teil des Hauptexperiments |
 
 ## Wissensgraph
 
@@ -74,7 +75,7 @@ python skripte/11_stichprobe.py ergebnisse/experiment_lauf1.csv              # P
 python skripte/11_stichprobe.py ergebnisse/experiment_lauf1.csv --auswerten  # nach dem Ausfüllen vergleichen
 ```
 
-Mit `--test` laufen die Skripte 06 und 07 mit den Testfragen. Ein abgebrochener Lauf wird beim erneuten Aufruf fortgesetzt.
+Mit `--test` laufen die Skripte 06 und 07 mit den Testfragen, um zu prüfen, ob sie funktionieren. Die Testfragen gehören nicht zum Experiment. Ein abgebrochener Lauf wird beim erneuten Aufruf fortgesetzt.
 
 Zusatztest zum Antwortschritt bei Text-to-Cypher (nach dem Hauptlauf, schreibt nur in den eigenen Ordner):
 
